@@ -380,6 +380,7 @@ export type EmailLogCreateOrConnectWithoutCandidateInput = {
 
 export type EmailLogCreateManyCandidateInputEnvelope = {
   data: Prisma.EmailLogCreateManyCandidateInput | Prisma.EmailLogCreateManyCandidateInput[]
+  skipDuplicates?: boolean
 }
 
 export type EmailLogUpsertWithWhereUniqueWithoutCandidateInput = {
@@ -1159,6 +1160,7 @@ export type EmailLogCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * The data used to create many EmailLogs.
    */
   data: Prisma.EmailLogCreateManyInput | Prisma.EmailLogCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1177,6 +1179,7 @@ export type EmailLogCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extens
    * The data used to create many EmailLogs.
    */
   data: Prisma.EmailLogCreateManyInput | Prisma.EmailLogCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

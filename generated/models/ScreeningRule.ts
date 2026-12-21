@@ -476,6 +476,7 @@ export type ScreeningRuleCreateOrConnectWithoutJobInput = {
 
 export type ScreeningRuleCreateManyJobInputEnvelope = {
   data: Prisma.ScreeningRuleCreateManyJobInput | Prisma.ScreeningRuleCreateManyJobInput[]
+  skipDuplicates?: boolean
 }
 
 export type ScreeningRuleUpsertWithWhereUniqueWithoutJobInput = {
@@ -532,6 +533,7 @@ export type ScreeningRuleCreateOrConnectWithoutQuestionInput = {
 
 export type ScreeningRuleCreateManyQuestionInputEnvelope = {
   data: Prisma.ScreeningRuleCreateManyQuestionInput | Prisma.ScreeningRuleCreateManyQuestionInput[]
+  skipDuplicates?: boolean
 }
 
 export type ScreeningRuleUpsertWithWhereUniqueWithoutQuestionInput = {
@@ -1364,6 +1366,7 @@ export type ScreeningRuleCreateManyArgs<ExtArgs extends runtime.Types.Extensions
    * The data used to create many ScreeningRules.
    */
   data: Prisma.ScreeningRuleCreateManyInput | Prisma.ScreeningRuleCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1382,6 +1385,7 @@ export type ScreeningRuleCreateManyAndReturnArgs<ExtArgs extends runtime.Types.E
    * The data used to create many ScreeningRules.
    */
   data: Prisma.ScreeningRuleCreateManyInput | Prisma.ScreeningRuleCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

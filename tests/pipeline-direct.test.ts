@@ -1,24 +1,12 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
-import os from "node:os";
-import path from "node:path";
 import test from "node:test";
-import Database from "better-sqlite3";
+import { createTestDatabase } from "./test-database";
 
-test("direct pipeline follows the shared human-review policy and records provenance", async () => {
-  const directory = mkdtempSync(path.join(os.tmpdir(), "vekt-direct-test-"));
-  const dbPath = path.join(directory, "test.db");
-  const migrationRoot = path.join(process.cwd(), "schema", "migrations");
+test("direct pipeline follows the shared human-review policy and records provenance", async (t) => {
+  const testDb = await createTestDatabase();
+  if (!testDb) return t.skip("PostgreSQL de test injoignable (TEST_DATABASE_URL)");
   try {
-    const database = new Database(dbPath);
-    for (const migration of readdirSync(migrationRoot).sort()) {
-      if (migration === "migration_lock.toml") continue;
-      const sqlPath = path.join(migrationRoot, migration, "migration.sql");
-      database.exec(readFileSync(sqlPath, "utf8"));
-    }
-    database.close();
-
-    process.env.DATABASE_URL = `file:${dbPath}`;
+    process.env.DATABASE_URL = testDb.url;
     process.env.AI_PROVIDER = "openrouter";
     process.env.OPENROUTER_API_KEY = "test-key";
     delete process.env.RESEND_API_KEY;
@@ -304,6 +292,6 @@ test("direct pipeline follows the shared human-review policy and records provena
     process.env.AI_PROVIDER = "mock";
     await prisma.$disconnect();
   } finally {
-    rmSync(directory, { recursive: true, force: true });
+    await testDb.drop();
   }
 });

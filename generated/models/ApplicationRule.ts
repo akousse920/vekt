@@ -511,6 +511,7 @@ export type ApplicationRuleCreateOrConnectWithoutJobInput = {
 
 export type ApplicationRuleCreateManyJobInputEnvelope = {
   data: Prisma.ApplicationRuleCreateManyJobInput | Prisma.ApplicationRuleCreateManyJobInput[]
+  skipDuplicates?: boolean
 }
 
 export type ApplicationRuleUpsertWithWhereUniqueWithoutJobInput = {
@@ -1323,6 +1324,7 @@ export type ApplicationRuleCreateManyArgs<ExtArgs extends runtime.Types.Extensio
    * The data used to create many ApplicationRules.
    */
   data: Prisma.ApplicationRuleCreateManyInput | Prisma.ApplicationRuleCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1341,6 +1343,7 @@ export type ApplicationRuleCreateManyAndReturnArgs<ExtArgs extends runtime.Types
    * The data used to create many ApplicationRules.
    */
   data: Prisma.ApplicationRuleCreateManyInput | Prisma.ApplicationRuleCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

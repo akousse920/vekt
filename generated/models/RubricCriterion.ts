@@ -454,6 +454,7 @@ export type RubricCriterionCreateOrConnectWithoutJobInput = {
 
 export type RubricCriterionCreateManyJobInputEnvelope = {
   data: Prisma.RubricCriterionCreateManyJobInput | Prisma.RubricCriterionCreateManyJobInput[]
+  skipDuplicates?: boolean
 }
 
 export type RubricCriterionUpsertWithWhereUniqueWithoutJobInput = {
@@ -1244,6 +1245,7 @@ export type RubricCriterionCreateManyArgs<ExtArgs extends runtime.Types.Extensio
    * The data used to create many RubricCriteria.
    */
   data: Prisma.RubricCriterionCreateManyInput | Prisma.RubricCriterionCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1262,6 +1264,7 @@ export type RubricCriterionCreateManyAndReturnArgs<ExtArgs extends runtime.Types
    * The data used to create many RubricCriteria.
    */
   data: Prisma.RubricCriterionCreateManyInput | Prisma.RubricCriterionCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

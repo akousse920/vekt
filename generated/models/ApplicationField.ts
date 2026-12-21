@@ -657,6 +657,7 @@ export type ApplicationFieldCreateOrConnectWithoutJobInput = {
 
 export type ApplicationFieldCreateManyJobInputEnvelope = {
   data: Prisma.ApplicationFieldCreateManyJobInput | Prisma.ApplicationFieldCreateManyJobInput[]
+  skipDuplicates?: boolean
 }
 
 export type ApplicationFieldUpsertWithWhereUniqueWithoutJobInput = {
@@ -1626,6 +1627,7 @@ export type ApplicationFieldCreateManyArgs<ExtArgs extends runtime.Types.Extensi
    * The data used to create many ApplicationFields.
    */
   data: Prisma.ApplicationFieldCreateManyInput | Prisma.ApplicationFieldCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1644,6 +1646,7 @@ export type ApplicationFieldCreateManyAndReturnArgs<ExtArgs extends runtime.Type
    * The data used to create many ApplicationFields.
    */
   data: Prisma.ApplicationFieldCreateManyInput | Prisma.ApplicationFieldCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

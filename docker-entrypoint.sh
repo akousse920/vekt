@@ -1,6 +1,11 @@
 #!/bin/sh
 set -e
 
+if [ -z "$DATABASE_URL" ]; then
+	echo "❌ DATABASE_URL (PostgreSQL) is required." >&2
+	exit 1
+fi
+
 if [ -z "$AUTH_SECRET" ]; then
 	echo "❌ AUTH_SECRET is required." >&2
 	exit 1

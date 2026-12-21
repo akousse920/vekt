@@ -451,6 +451,7 @@ export type CandidateAnswerCreateOrConnectWithoutQuestionInput = {
 
 export type CandidateAnswerCreateManyQuestionInputEnvelope = {
   data: Prisma.CandidateAnswerCreateManyQuestionInput | Prisma.CandidateAnswerCreateManyQuestionInput[]
+  skipDuplicates?: boolean
 }
 
 export type CandidateAnswerUpsertWithWhereUniqueWithoutQuestionInput = {
@@ -498,6 +499,7 @@ export type CandidateAnswerCreateOrConnectWithoutOptionInput = {
 
 export type CandidateAnswerCreateManyOptionInputEnvelope = {
   data: Prisma.CandidateAnswerCreateManyOptionInput | Prisma.CandidateAnswerCreateManyOptionInput[]
+  skipDuplicates?: boolean
 }
 
 export type CandidateAnswerUpsertWithWhereUniqueWithoutOptionInput = {
@@ -535,6 +537,7 @@ export type CandidateAnswerCreateOrConnectWithoutCandidateInput = {
 
 export type CandidateAnswerCreateManyCandidateInputEnvelope = {
   data: Prisma.CandidateAnswerCreateManyCandidateInput | Prisma.CandidateAnswerCreateManyCandidateInput[]
+  skipDuplicates?: boolean
 }
 
 export type CandidateAnswerUpsertWithWhereUniqueWithoutCandidateInput = {
@@ -1357,6 +1360,7 @@ export type CandidateAnswerCreateManyArgs<ExtArgs extends runtime.Types.Extensio
    * The data used to create many CandidateAnswers.
    */
   data: Prisma.CandidateAnswerCreateManyInput | Prisma.CandidateAnswerCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1375,6 +1379,7 @@ export type CandidateAnswerCreateManyAndReturnArgs<ExtArgs extends runtime.Types
    * The data used to create many CandidateAnswers.
    */
   data: Prisma.CandidateAnswerCreateManyInput | Prisma.CandidateAnswerCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

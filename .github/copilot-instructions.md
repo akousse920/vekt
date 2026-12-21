@@ -1,6 +1,6 @@
 # Vekt — Workspace Instructions
 
-Vekt is a self-hosted, AI-powered recruitment platform built with Next.js 15 App Router, Prisma 7 (SQLite), NextAuth v5, and Inngest durable functions.
+Vekt is a self-hosted, AI-powered recruitment platform built with Next.js 15 App Router, Prisma 7 (PostgreSQL), NextAuth v5, and Inngest durable functions.
 
 ## Architecture
 
@@ -94,7 +94,7 @@ After changing `schema.prisma`, always run `db:migrate` then `db:generate`.
 
 ```env
 # Required
-DATABASE_URL="file:/absolute/path/to/dev.db"
+DATABASE_URL="postgresql://vekt:vekt@localhost:5432/vekt"
 AUTH_SECRET=""                    # openssl rand -base64 32
 SEED_ADMIN_EMAIL=""
 SEED_ADMIN_PASSWORD=""
@@ -125,4 +125,4 @@ See `.env.example` for the full list.
 
 ## Docker
 
-`docker-compose up` starts the app + Inngest together. The `private/uploads/` directory and SQLite file are bind-mounted for persistence. Multi-stage `Dockerfile` compiles `better-sqlite3` native modules; do not bypass this stage.
+`docker-compose up` starts PostgreSQL, the app and Inngest together. The PostgreSQL data and `private/uploads/` are persisted in volumes. Tests create an isolated schema in `TEST_DATABASE_URL` (default `postgresql://vekt:vekt@localhost:5432/vekt`). `scripts/import-sqlite.ts` imports a legacy SQLite `app.db`.

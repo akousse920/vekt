@@ -406,6 +406,7 @@ export type CandidateTextAnswerCreateOrConnectWithoutQuestionInput = {
 
 export type CandidateTextAnswerCreateManyQuestionInputEnvelope = {
   data: Prisma.CandidateTextAnswerCreateManyQuestionInput | Prisma.CandidateTextAnswerCreateManyQuestionInput[]
+  skipDuplicates?: boolean
 }
 
 export type CandidateTextAnswerUpsertWithWhereUniqueWithoutQuestionInput = {
@@ -453,6 +454,7 @@ export type CandidateTextAnswerCreateOrConnectWithoutCandidateInput = {
 
 export type CandidateTextAnswerCreateManyCandidateInputEnvelope = {
   data: Prisma.CandidateTextAnswerCreateManyCandidateInput | Prisma.CandidateTextAnswerCreateManyCandidateInput[]
+  skipDuplicates?: boolean
 }
 
 export type CandidateTextAnswerUpsertWithWhereUniqueWithoutCandidateInput = {
@@ -1243,6 +1245,7 @@ export type CandidateTextAnswerCreateManyArgs<ExtArgs extends runtime.Types.Exte
    * The data used to create many CandidateTextAnswers.
    */
   data: Prisma.CandidateTextAnswerCreateManyInput | Prisma.CandidateTextAnswerCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1261,6 +1264,7 @@ export type CandidateTextAnswerCreateManyAndReturnArgs<ExtArgs extends runtime.T
    * The data used to create many CandidateTextAnswers.
    */
   data: Prisma.CandidateTextAnswerCreateManyInput | Prisma.CandidateTextAnswerCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

@@ -44,7 +44,7 @@ export async function GET(req: NextRequest) {
 
   const where = {
     ...(q
-      ? { OR: [{ title: { contains: q } }, { location: { contains: q } }] }
+      ? { OR: [{ title: { contains: q, mode: "insensitive" as const } }, { location: { contains: q, mode: "insensitive" as const } }] }
       : {}),
     ...(status === "active"
       ? { isActive: true }

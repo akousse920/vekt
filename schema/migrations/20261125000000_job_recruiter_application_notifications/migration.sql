@@ -1,1 +1,0 @@
-ALTER TABLE "Job" ADD COLUMN "notifyOnApplication" BOOLEAN NOT NULL DEFAULT true;

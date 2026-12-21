@@ -766,6 +766,7 @@ export type CandidateCreateOrConnectWithoutJobInput = {
 
 export type CandidateCreateManyJobInputEnvelope = {
   data: Prisma.CandidateCreateManyJobInput | Prisma.CandidateCreateManyJobInput[]
+  skipDuplicates?: boolean
 }
 
 export type CandidateUpsertWithWhereUniqueWithoutJobInput = {
@@ -2518,6 +2519,7 @@ export type CandidateCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * The data used to create many Candidates.
    */
   data: Prisma.CandidateCreateManyInput | Prisma.CandidateCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -2536,6 +2538,7 @@ export type CandidateCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * The data used to create many Candidates.
    */
   data: Prisma.CandidateCreateManyInput | Prisma.CandidateCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

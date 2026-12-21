@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
 import { spawn, type ChildProcess } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import Database from "better-sqlite3";
+import { createTestDatabase } from "./test-database";
 
 const root = process.cwd();
 const scratch = mkdtempSync(path.join(tmpdir(), "vekt-inngest-"));
-const dbPath = path.join(scratch, "test.db");
+let databaseUrl = "";
+let dropDatabase = async () => {};
 const base = "http://127.0.0.1:3321";
 const signingKey = "0123456789abcdef0123456789abcdef";
 const eventKey = "vekt-integration-event-key";
@@ -31,15 +32,12 @@ async function waitFor(url: string, accept: (response: Response) => boolean, tim
 }
 
 async function main() {
-  const db = new Database(dbPath);
-  for (const migration of readdirSync(path.join(root, "schema", "migrations")).sort()) {
-    if (migration !== "migration_lock.toml") {
-      db.exec(readFileSync(path.join(root, "schema", "migrations", migration, "migration.sql"), "utf8"));
-    }
-  }
-  db.close();
+  const testDb = await createTestDatabase();
+  if (!testDb) throw new Error("PostgreSQL de test injoignable : définissez TEST_DATABASE_URL.");
+  databaseUrl = testDb.url;
+  dropDatabase = testDb.drop;
 
-  process.env.DATABASE_URL = `file:${dbPath}`;
+  process.env.DATABASE_URL = databaseUrl;
   const { prisma } = await import("../lib/prisma");
   disconnectDb = () => prisma.$disconnect();
   const job = await prisma.job.create({ data: {
@@ -147,4 +145,5 @@ void main().catch((error) => { console.error(error); process.exitCode = 1; }).fi
   rmSync(scratch, { recursive: true, force: true });
   spawn("docker", ["rm", "-f", "vekt-inngest-integration"], { stdio: "ignore" });
   await disconnectDb?.();
+  await dropDatabase();
 });

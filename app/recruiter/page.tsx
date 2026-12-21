@@ -32,7 +32,7 @@ export default async function RecruiterPage({
 
   const listingWhere = {
     ...(q
-      ? { OR: [{ title: { contains: q } }, { location: { contains: q } }] }
+      ? { OR: [{ title: { contains: q, mode: "insensitive" as const } }, { location: { contains: q, mode: "insensitive" as const } }] }
       : {}),
     ...(listingStatus === "active"
       ? { isActive: true }

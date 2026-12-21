@@ -404,6 +404,7 @@ export type DecisionReasonCreateOrConnectWithoutCandidateInput = {
 
 export type DecisionReasonCreateManyCandidateInputEnvelope = {
   data: Prisma.DecisionReasonCreateManyCandidateInput | Prisma.DecisionReasonCreateManyCandidateInput[]
+  skipDuplicates?: boolean
 }
 
 export type DecisionReasonUpsertWithWhereUniqueWithoutCandidateInput = {
@@ -1194,6 +1195,7 @@ export type DecisionReasonCreateManyArgs<ExtArgs extends runtime.Types.Extension
    * The data used to create many DecisionReasons.
    */
   data: Prisma.DecisionReasonCreateManyInput | Prisma.DecisionReasonCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1212,6 +1214,7 @@ export type DecisionReasonCreateManyAndReturnArgs<ExtArgs extends runtime.Types.
    * The data used to create many DecisionReasons.
    */
   data: Prisma.DecisionReasonCreateManyInput | Prisma.DecisionReasonCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

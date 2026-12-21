@@ -125,7 +125,7 @@ Candidates with $Score_{total} \ge threshold$ (default 75) are marked **Shortlis
 | Concern | Technology |
 |---|---|
 | Framework | Next.js 15 (App Router) |
-| Database | SQLite via **Prisma 7** + `better-sqlite3` |
+| Database | PostgreSQL via **Prisma 7** + `@prisma/adapter-pg` |
 | Auth | **NextAuth v5** — credentials (email + bcrypt password) |
 | AI Pipeline | **Inngest** (durable functions + cron) |
 | AI Providers | Mock · OpenAI · OpenRouter · Ollama |
@@ -269,7 +269,7 @@ The compose file starts two services:
 - **`app`** — Next.js application on port `3000`
 
 Persistent volumes:
-- `db-data` → SQLite database
+- `db-data` → PostgreSQL data directory
 - `uploads` → Candidate resume PDFs (`private/uploads/`)
 
 To build from source instead of pulling the published image:

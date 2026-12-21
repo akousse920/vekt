@@ -380,6 +380,7 @@ export type CandidateFlagCreateOrConnectWithoutCandidateInput = {
 
 export type CandidateFlagCreateManyCandidateInputEnvelope = {
   data: Prisma.CandidateFlagCreateManyCandidateInput | Prisma.CandidateFlagCreateManyCandidateInput[]
+  skipDuplicates?: boolean
 }
 
 export type CandidateFlagUpsertWithWhereUniqueWithoutCandidateInput = {
@@ -1162,6 +1163,7 @@ export type CandidateFlagCreateManyArgs<ExtArgs extends runtime.Types.Extensions
    * The data used to create many CandidateFlags.
    */
   data: Prisma.CandidateFlagCreateManyInput | Prisma.CandidateFlagCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1180,6 +1182,7 @@ export type CandidateFlagCreateManyAndReturnArgs<ExtArgs extends runtime.Types.E
    * The data used to create many CandidateFlags.
    */
   data: Prisma.CandidateFlagCreateManyInput | Prisma.CandidateFlagCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

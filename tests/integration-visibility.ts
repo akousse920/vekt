@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import Database from "better-sqlite3";
 import bcrypt from "bcryptjs";
+import { createTestDatabase } from "./test-database";
 
 const root = process.cwd();
 if (!existsSync(path.join(root, ".next", "BUILD_ID"))) {
@@ -13,7 +13,8 @@ if (!existsSync(path.join(root, ".next", "BUILD_ID"))) {
 }
 
 const scratch = mkdtempSync(path.join(tmpdir(), "vekt-access-"));
-const dbPath = path.join(scratch, "access.db");
+let databaseUrl = "";
+let dropDatabase = async () => {};
 const uploadsDir = path.join(root, "private", "uploads");
 const createdFiles: string[] = [];
 const port = Number(process.env.VEKT_TEST_PORT ?? 3317);
@@ -63,13 +64,11 @@ async function assertPdf(pathname: string, cookie: string | undefined, expected:
 }
 
 async function main() {
-  const database = new Database(dbPath);
-  for (const migration of readdirSync(path.join(root, "schema", "migrations")).sort()) {
-    if (migration === "migration_lock.toml") continue;
-    database.exec(readFileSync(path.join(root, "schema", "migrations", migration, "migration.sql"), "utf8"));
-  }
-  database.close();
-  process.env.DATABASE_URL = `file:${dbPath}`;
+  const testDb = await createTestDatabase();
+  if (!testDb) throw new Error("PostgreSQL de test injoignable : définissez TEST_DATABASE_URL.");
+  databaseUrl = testDb.url;
+  dropDatabase = testDb.drop;
+  process.env.DATABASE_URL = databaseUrl;
   const { prisma } = await import("../lib/prisma");
   const password = await bcrypt.hash("Test-Access-2026!", 10);
   for (const [id, role] of [["access-admin", "ADMIN"], ["access-owner", "RECRUITER"], ["access-other", "RECRUITER"]]) {
@@ -116,7 +115,7 @@ async function main() {
     cwd: root,
     env: {
       ...process.env,
-      DATABASE_URL: `file:${dbPath}`,
+      DATABASE_URL: databaseUrl,
       AUTH_SECRET: "validation-secret-2026-minimum-thirty-two-characters",
       AUTH_URL: base,
       NEXTAUTH_URL: base,
@@ -298,4 +297,5 @@ void main()
     server?.kill("SIGTERM");
     for (const filePath of createdFiles) rmSync(filePath, { force: true });
     rmSync(scratch, { recursive: true, force: true });
+    return dropDatabase();
   });

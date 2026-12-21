@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import Database from "better-sqlite3";
+import { createTestDatabase } from "./test-database";
 
 const root = process.cwd();
 const scratch = mkdtempSync(path.join(tmpdir(), "vekt-qualification-"));
-const dbPath = path.join(scratch, "qualification.db");
+let databaseUrl = "";
+let dropDatabase = async () => {};
 const base = `http://127.0.0.1:${process.env.VEKT_QUALIFY_PORT ?? "3320"}`;
 const model = process.env.VEKT_QUALIFY_MODEL ?? "qwen2.5:3b";
 const fixturesDir = path.join(root, "tests", "fixtures", "cvs");
@@ -31,13 +32,11 @@ async function waitForServer() {
 }
 
 async function main() {
-  const db = new Database(dbPath);
-  for (const migration of readdirSync(path.join(root, "schema", "migrations")).sort()) {
-    if (migration === "migration_lock.toml") continue;
-    db.exec(readFileSync(path.join(root, "schema", "migrations", migration, "migration.sql"), "utf8"));
-  }
-  db.close();
-  process.env.DATABASE_URL = `file:${dbPath}`;
+  const testDb = await createTestDatabase();
+  if (!testDb) throw new Error("PostgreSQL de test injoignable : définissez TEST_DATABASE_URL.");
+  databaseUrl = testDb.url;
+  dropDatabase = testDb.drop;
+  process.env.DATABASE_URL = databaseUrl;
   const { prisma } = await import("../lib/prisma");
   const job = await prisma.job.create({
     data: {
@@ -69,7 +68,7 @@ async function main() {
     cwd: root,
     env: {
       ...process.env,
-      DATABASE_URL: `file:${dbPath}`,
+      DATABASE_URL: databaseUrl,
       AUTH_SECRET: "qualification-secret-2026-minimum-thirty-two-characters",
       AUTH_URL: base,
       AUTH_TRUST_HOST: "true",
@@ -156,4 +155,5 @@ void main()
     server?.kill("SIGTERM");
     for (const filePath of uploadedFiles) rmSync(filePath, { force: true });
     rmSync(scratch, { recursive: true, force: true });
+    return dropDatabase();
   });

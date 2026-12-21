@@ -428,6 +428,7 @@ export type ScreeningOptionCreateOrConnectWithoutQuestionInput = {
 
 export type ScreeningOptionCreateManyQuestionInputEnvelope = {
   data: Prisma.ScreeningOptionCreateManyQuestionInput | Prisma.ScreeningOptionCreateManyQuestionInput[]
+  skipDuplicates?: boolean
 }
 
 export type ScreeningOptionUpsertWithWhereUniqueWithoutQuestionInput = {
@@ -1277,6 +1278,7 @@ export type ScreeningOptionCreateManyArgs<ExtArgs extends runtime.Types.Extensio
    * The data used to create many ScreeningOptions.
    */
   data: Prisma.ScreeningOptionCreateManyInput | Prisma.ScreeningOptionCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1295,6 +1297,7 @@ export type ScreeningOptionCreateManyAndReturnArgs<ExtArgs extends runtime.Types
    * The data used to create many ScreeningOptions.
    */
   data: Prisma.ScreeningOptionCreateManyInput | Prisma.ScreeningOptionCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

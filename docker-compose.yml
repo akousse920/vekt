@@ -1,6 +1,21 @@
 name: vekt
 
 services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: vekt
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}"
+      POSTGRES_DB: vekt
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vekt -d vekt"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
   inngest:
     image: inngest/inngest:latest
     ports:
@@ -18,13 +33,16 @@ services:
     ports:
       - "3000:3000"
     depends_on:
-      - inngest
+      postgres:
+        condition: service_healthy
+      inngest:
+        condition: service_started
     environment:
       # ── Required ────────────────────────────────────────────────────────────
       AUTH_SECRET: "${AUTH_SECRET:?AUTH_SECRET is required}"
       AUTH_TRUST_HOST: "true"
       NEXTAUTH_URL: "${NEXTAUTH_URL:-http://localhost:3000}"
-      DATABASE_URL: "file:/data/app.db"
+      DATABASE_URL: "postgresql://vekt:${POSTGRES_PASSWORD}@postgres:5432/vekt"
 
       # ── Seed accounts ───────────────────────────────────────────────────────
       SEED_ON_START: "${SEED_ON_START:-false}"
@@ -64,7 +82,6 @@ services:
       COMPANY_NAME: "${COMPANY_NAME:-GRACE DIVINE}"
       LOG_LEVEL: "${LOG_LEVEL:-info}"
     volumes:
-      - db-data:/data                  # SQLite database file
       - uploads:/app/private/uploads   # Candidate resume uploads
     restart: unless-stopped
 

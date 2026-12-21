@@ -1,9 +1,12 @@
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../generated/client";
 
 function createPrismaClient() {
-  const dbUrl = process.env.DATABASE_URL ?? "file:./dev.db";
-  const adapter = new PrismaBetterSqlite3({ url: dbUrl });
+  const url = new URL(process.env.DATABASE_URL ?? "postgresql://localhost:5432/vekt");
+  // node-postgres ignores Prisma's `schema` URL parameter, so it is passed to the adapter instead.
+  const schema = url.searchParams.get("schema") ?? undefined;
+  url.searchParams.delete("schema");
+  const adapter = new PrismaPg({ connectionString: url.toString() }, { schema });
   return new PrismaClient({ adapter });
 }
 

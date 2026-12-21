@@ -14,7 +14,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
     where: {
       isActive: true,
       AND: [{ OR: [{ applicationDeadline: null }, { applicationDeadline: { gte: new Date() } }] }],
-      ...(search ? { OR: [{ title: { contains: search } }, { location: { contains: search } }] } : {}),
+      ...(search ? { OR: [{ title: { contains: search, mode: "insensitive" as const } }, { location: { contains: search, mode: "insensitive" as const } }] } : {}),
     },
     orderBy: { createdAt: "desc" },
     select: { id: true, slug: true, title: true, description: true, location: true },

@@ -356,6 +356,7 @@ export type JobViewCreateOrConnectWithoutJobInput = {
 
 export type JobViewCreateManyJobInputEnvelope = {
   data: Prisma.JobViewCreateManyJobInput | Prisma.JobViewCreateManyJobInput[]
+  skipDuplicates?: boolean
 }
 
 export type JobViewUpsertWithWhereUniqueWithoutJobInput = {
@@ -1124,6 +1125,7 @@ export type JobViewCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * The data used to create many JobViews.
    */
   data: Prisma.JobViewCreateManyInput | Prisma.JobViewCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1142,6 +1144,7 @@ export type JobViewCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * The data used to create many JobViews.
    */
   data: Prisma.JobViewCreateManyInput | Prisma.JobViewCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */
