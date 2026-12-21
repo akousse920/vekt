@@ -80,7 +80,7 @@ jobs:
             echo "::warning::COOLIFY_WEBHOOK / COOLIFY_TOKEN secrets are not set; skipping deployment."
             exit 0
           fi
-          curl --fail --silent --show-error --max-time 30 \
+          curl --fail --silent --show-error --max-time 30 --request POST \
             -H "Authorization: Bearer $COOLIFY_TOKEN" "$COOLIFY_WEBHOOK"
 
       - name: Verify public availability
