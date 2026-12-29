@@ -59,10 +59,6 @@ export function displayValue(field: Field, value: string | number) {
   return String(value);
 }
 
-export const actions: Record<Rule["action"], string> = {
-  FLAG: "Signaler le point dans le dossier", REVIEW: "Envoyer le dossier en revue humaine",
-};
-
 function describeCondition(condition: Condition, fields: Field[]) {
   const field = fields.find(f => f.key === condition.fieldKey);
   if (!field) return "question à choisir";
@@ -90,7 +86,7 @@ export function describeRule(rule: Rule, fields: Field[]) {
 
 export function RuleSummary({ rule, fields }: { rule: Rule; fields: Field[] }) {
   return <span className="break-words">
-    <strong className="font-semibold">Attendu :</strong> {describeRule(rule, fields)}. <strong className="font-semibold">Sinon :</strong> {actions[rule.action].toLowerCase()}.
+    <strong className="font-semibold">Attendu :</strong> {describeRule(rule, fields)}. <strong className="font-semibold">Sinon :</strong> le dossier est refusé automatiquement.
   </span>;
 }
 

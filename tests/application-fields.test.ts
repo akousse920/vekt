@@ -139,13 +139,15 @@ test("a rule can combine an expected diploma and a numeric threshold", () => {
   ];
   const dbRule = { id: "r", label: rule.label, mode: rule.mode, action: rule.action, conditions: JSON.stringify(rule.conditions) };
   const passing = evaluateApplicationRules([dbRule], dbFields, [{ fieldId: "d", value: "Master" }, { fieldId: "e", value: "4" }]);
-  assert.equal(passing.needsReview, false);
+  assert.equal(passing.rejected, false);
   const failing = evaluateApplicationRules([dbRule], dbFields, [{ fieldId: "d", value: "Master" }, { fieldId: "e", value: "1" }]);
-  assert.equal(failing.needsReview, true);
+  assert.equal(failing.rejected, true);
   assert.equal(failing.flags.length, 1);
   assert.equal(failing.reasons[0].ruleId, "r");
-  assert.equal(evaluateApplicationRules([{ ...dbRule, action: "FLAG" }], dbFields, [{ fieldId: "d", value: "Autre" }]).needsReview, false);
-  assert.equal(evaluateApplicationRules([{ ...dbRule, mode: "ANY" }], dbFields, [{ fieldId: "d", value: "Master" }]).needsReview, false);
+  // Every unmet criterion rejects, whatever its legacy action, a missing answer included.
+  assert.equal(evaluateApplicationRules([{ ...dbRule, action: "FLAG" }], dbFields, [{ fieldId: "d", value: "Autre" }]).rejected, true);
+  assert.equal(evaluateApplicationRules([dbRule], dbFields, []).rejected, true);
+  assert.equal(evaluateApplicationRules([{ ...dbRule, mode: "ANY" }], dbFields, [{ fieldId: "d", value: "Master" }]).rejected, false);
 });
 
 test("selection rules reject unknown options and birth-year rules cannot route automatically", () => {
@@ -173,5 +175,5 @@ test("multiple selections and a document can be required by a combined rule", ()
   assert.equal(passing.flags.length, 0);
   const missingProof = evaluateApplicationRules([rule], fields, [{ fieldId: "skills", value: '["Java","SQL"]' }]);
   assert.equal(missingProof.flags.length, 1);
-  assert.equal(missingProof.needsReview, false);
+  assert.equal(missingProof.rejected, true);
 });

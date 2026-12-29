@@ -57,6 +57,7 @@ function matchesCondition(
   return false;
 }
 
+/** Any unmet criterion, a missing answer included, rejects the application. */
 export function evaluateApplicationRules(rules: Rule[], fields: Field[], answers: Answer[]) {
   const fieldsByKey = new Map(fields.map((field) => [field.key, field]));
   const answersByField = new Map(answers.map((answer) => [answer.fieldId, answer.value]));
@@ -68,15 +69,15 @@ export function evaluateApplicationRules(rules: Rule[], fields: Field[], answers
     try {
       const parsed = applicationRuleConditionSchema.array().min(1).max(10).safeParse(JSON.parse(rule.conditions));
       if (parsed.success) conditions = parsed.data;
-    } catch { /* A malformed stored rule fails closed into review or a flag. */ }
+    } catch { /* An unreadable rule counts as unmet. */ }
     const passed = conditions !== null && (rule.mode === "ANY"
       ? conditions.some((condition) => matchesCondition(condition, fieldsByKey, answersByField))
       : conditions.every((condition) => matchesCondition(condition, fieldsByKey, answersByField)));
     if (passed) continue;
 
-    const detail = `Critère « ${rule.label} » non satisfait. Vérifiez les réponses du dossier.`;
+    const detail = `Critère « ${rule.label} » non satisfait : dossier refusé automatiquement.`;
     flags.push({ fieldId: rule.id, detail });
-    if (rule.action === "REVIEW") reasons.push({ stage: "APPLICATION_FORM", ruleId: rule.id, detail });
+    reasons.push({ stage: "APPLICATION_FORM", ruleId: rule.id, detail });
   }
-  return { needsReview: reasons.length > 0, flags, reasons };
+  return { rejected: reasons.length > 0, flags, reasons };
 }

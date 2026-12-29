@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { applicationFormSchema } from "@/lib/application-fields";
-import { actions, allowedOperators, displayValue, EditorDialog, operators, RuleSummary, Select, type Field, type Rule, type Condition } from "./form-controls";
+import { allowedOperators, displayValue, EditorDialog, operators, RuleSummary, Select, type Field, type Rule, type Condition } from "./form-controls";
 
 function choices(field: Field) {
   return field.type === "YES_NO" ? ["true", "false"] : field.options;
@@ -116,12 +116,7 @@ export default function RuleDialog({ initial, existing, fields, close, apply }: 
         const field = fields.find(f => !rule.conditions.some(c => c.fieldKey === f.key)) ?? fields[0];
         change({ ...rule, conditions: [...rule.conditions, newCondition(field)] });
       }}>+ Ajouter une autre condition</Button>
-    <label className="grid gap-1 text-sm font-medium">Si la réponse ne correspond pas
-      <Select value={rule.action} onChange={e => change({ ...rule, action: e.target.value as Rule["action"] })}>
-        {Object.entries(actions).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-      </Select>
-      <span className="font-normal text-muted-foreground">Aucun dossier n’est refusé automatiquement : la décision reste humaine.</span>
-    </label>
+    <p className="text-sm text-muted-foreground">Si la réponse ne correspond pas, ou si elle manque, le dossier est refusé automatiquement. Le mail de refus part après le délai prévu : vous pouvez repêcher le dossier d’ici là.</p>
     <label className="grid gap-1 text-sm font-medium">Nom affiché dans le dossier
       <Input maxLength={500} value={rule.label} placeholder={firstLabel(rule)} onChange={e => { setLabelTouched(true); setRule({ ...rule, label: e.target.value }); }} />
       <span className="font-normal text-muted-foreground">Reprend la question tant que vous ne le modifiez pas.</span>

@@ -29,12 +29,30 @@ function noAiMode(): boolean {
   return (process.env.AI_PROVIDER ?? "none").toLowerCase() === "none";
 }
 
+/** Rejects an application that failed a preselection criterion. */
+async function rejectOnCriteria(candidateId: string, reasons: ScreeningReason[]): Promise<void> {
+  await prisma.$transaction([
+    prisma.candidate.update({ where: { id: candidateId }, data: { status: CandidateStatus.REJECTED } }),
+    prisma.decisionReason.createMany({ data: reasons.map((reason) => ({ candidateId, ...reason })) }),
+  ]);
+}
+
+async function readEmailDelayHours(): Promise<number> {
+  try {
+    const setting = await prisma.setting.findUnique({ where: { key: "STATUS_EMAIL_DELAY_HOURS" } });
+    return setting ? parseInt(setting.value, 10) : 48;
+  } catch (error) {
+    logger.warn({ error }, "Pipeline: could not read delay setting, using default 48h");
+    return 48;
+  }
+}
+
 async function routeWithoutAi(candidateId: string, screening: { needsReview: boolean; reasons: ScreeningReason[] }): Promise<void> {
   const status = screening.needsReview ? CandidateStatus.NEEDS_REVIEW : CandidateStatus.SHORTLISTED;
   const reasons = [
     ...screening.reasons.map((reason) => ({ candidateId, ...reason })),
     ...(screening.needsReview
-      ? [{ candidateId, stage: "HUMAN_REVIEW", ruleId: null, detail: "Un critère de présélection nécessite une vérification humaine avant transmission." }]
+      ? [{ candidateId, stage: "HUMAN_REVIEW", ruleId: null, detail: "Le dossier nécessite une vérification humaine (âge hors plage, CV ou critère à contrôler)." }]
       : []),
   ];
   await prisma.$transaction(async (tx) => {
@@ -105,6 +123,16 @@ export const analyzeCandidate = inngest.createFunction(
     const screening = await step.run("assess-screening", () =>
       assessCandidateScreening(candidateId, candidate.jobId, candidate.resumeText, { requireResumeText: !aiDisabled }),
     );
+
+    if (screening.rejected) {
+      await step.run("reject-on-criteria", () => rejectOnCriteria(candidateId, screening.reasons));
+      const delayHours = await step.run("read-rejection-delay", readEmailDelayHours);
+      await step.sendEvent("schedule-rejection-email", {
+        name: "vekt/candidate.status.email.scheduled",
+        data: { candidateId, emailType: EmailType.REJECTED, delayHours },
+      });
+      return;
+    }
 
     if (aiDisabled) {
       await step.run("route-without-ai", () => routeWithoutAi(candidateId, screening));
@@ -410,6 +438,15 @@ export async function runEvaluationPipelineDirect(candidateId: string): Promise<
 
     const aiDisabled = noAiMode();
     const screening = await assessCandidateScreening(candidateId, candidate.jobId, candidate.resumeText, { requireResumeText: !aiDisabled });
+
+    if (screening.rejected) {
+      await rejectOnCriteria(candidateId, screening.reasons);
+      logger.info({ candidateId }, "Pipeline: rejected on preselection criteria");
+      sendCandidateEmail({ candidateId, type: EmailType.REJECTED }).catch((err) =>
+        logger.warn({ candidateId, err }, "Pipeline: rejection email failed"),
+      );
+      return;
+    }
 
     if (aiDisabled) {
       await routeWithoutAi(candidateId, screening);

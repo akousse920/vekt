@@ -33,10 +33,10 @@ test("mixed forms keep candidate order, required answers and legacy rule semanti
   const evaluate = (choices: string[], number: string) => evaluateApplicationRules(storedRules, ctx, [
     { fieldId: fields[1].key, value: JSON.stringify(choices) }, { fieldId: fields[2].key, value: number },
   ]);
-  assert.equal(evaluate(["A"], "2,5").needsReview, false);
-  assert.equal(evaluate(["A", "B"], "2,5").needsReview, true);
-  assert.equal(evaluate(["A"], "1").needsReview, true);
-  assert.equal(evaluate([], "2,5").needsReview, true);
+  assert.equal(evaluate(["A"], "2,5").rejected, false);
+  assert.equal(evaluate(["A", "B"], "2,5").rejected, true);
+  assert.equal(evaluate(["A"], "1").rejected, true);
+  assert.equal(evaluate([], "2,5").rejected, true);
   assert.equal(readRecruiterForm(job).revision, revision);
   job.applicationFields[0].required = false;
   assert.notEqual(readRecruiterForm(job).revision, revision);

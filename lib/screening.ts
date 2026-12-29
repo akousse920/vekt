@@ -3,7 +3,7 @@ import { evaluateApplicationRules } from "@/lib/application-rules";
 import { prisma } from "@/lib/prisma";
 
 export type ScreeningReason = {
-  stage: "SCREENING" | "DOCUMENT" | "APPLICATION_FORM";
+  stage: "SCREENING" | "DOCUMENT" | "APPLICATION_FORM" | "AGE";
   ruleId: string | null;
   detail: string;
 };
@@ -112,5 +112,20 @@ export async function assessCandidateScreening(
   ]);
   const screening = evaluateScreeningRules(rules, answers, resumeText, options);
   const application = evaluateApplicationRules(applicationRules, applicationFields, applicationAnswers);
-  return { needsReview: screening.needsReview || application.needsReview, reasons: [...screening.reasons, ...application.reasons] };
+
+  // An age outside the expected range never rejects: a person checks it.
+  const ageFieldIds = applicationFields
+    .filter((field) => field.type === "BIRTH_YEAR" || field.type === "BIRTH_DATE" || field.key === "age")
+    .map((field) => field.id);
+  const ageFlags = ageFieldIds.length
+    ? await prisma.candidateFlag.findMany({ where: { candidateId, fieldId: { in: ageFieldIds } }, select: { detail: true } })
+    : [];
+  const ageReasons: ScreeningReason[] = ageFlags.map((flag) => ({ stage: "AGE", ruleId: null, detail: flag.detail }));
+
+  const rejected = application.rejected;
+  return {
+    rejected,
+    needsReview: !rejected && (screening.needsReview || ageReasons.length > 0),
+    reasons: [...screening.reasons, ...application.reasons, ...ageReasons],
+  };
 }

@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { applicationFieldSchema, applicationFormSchema } from "@/lib/application-fields";
 import { ExpectedValue, newCondition } from "./RuleDialog";
-import { actions, allowedOperators, EditorDialog, hasExpectation, isBirth, newKey, operators, RuleSummary, Select, types, type Condition, type Field, type Rule } from "./form-controls";
+import { allowedOperators, EditorDialog, hasExpectation, isBirth, newKey, operators, RuleSummary, Select, types, type Condition, type Field, type Rule } from "./form-controls";
 
 function changeType(field: Field, type: Field["type"]): Field {
   const choice = type === "SINGLE_SELECT" || type === "MULTI_SELECT";
@@ -55,7 +55,7 @@ export default function FieldDialog({ initial, rule, expect, existing, close, ap
   const [field, setField] = useState(initial);
   const [optionsText, setOptionsText] = useState(initial.options.join("\n"));
   const [condition, setCondition] = useState<Condition | null>(rule?.conditions[0] ?? migrated ?? (expect ? newCondition(initial) : null));
-  const [action, setAction] = useState<Rule["action"]>(rule?.action ?? "FLAG");
+  const action: Rule["action"] = rule?.action ?? "FLAG";
   const [error, setError] = useState("");
   const [notice, setNotice] = useState(migrated ? "L’ancienne plage souhaitée est reprise ici comme réponse attendue."
     : rule && rangeRule(initial) ? "L’ancienne plage souhaitée sera retirée : cette réponse attendue la remplace." : "");
@@ -120,7 +120,7 @@ export default function FieldDialog({ initial, rule, expect, existing, close, ap
     {age && <div className="space-y-3 rounded-xl border p-4">
       <label className="flex items-center gap-2"><input type="checkbox" checked={field.flagOutsideRange}
         onChange={e => edit({ flagOutsideRange: e.target.checked, ...(!e.target.checked ? { minValue: null, maxValue: null } : {}) })} />
-        Signaler un âge hors de la tranche souhaitée
+        Envoyer en revue humaine un âge hors de la tranche souhaitée
       </label>
       {field.flagOutsideRange && <>
         <div className="grid grid-cols-2 gap-3">{(["minValue", "maxValue"] as const).map((key, i) =>
@@ -128,7 +128,7 @@ export default function FieldDialog({ initial, rule, expect, existing, close, ap
             <Input type="number" min={0} max={120} step={1} value={field[key] ?? ""}
               onChange={e => edit({ [key]: e.target.value === "" ? null : Number(e.target.value) })} />
           </label>)}</div>
-        <p className="text-sm text-muted-foreground">L’âge au dépôt sert à signaler un écart au recruteur.</p>
+        <p className="text-sm text-muted-foreground">Un âge hors tranche ne refuse jamais le dossier : il passe en revue humaine.</p>
       </>}
     </div>}
     {expectable && <div className="space-y-3 rounded-xl border p-4">
@@ -142,15 +142,10 @@ export default function FieldDialog({ initial, rule, expect, existing, close, ap
       {condition && expectationKey(condition) !== "YES" && expectationKey(condition) !== "NO" &&
         <ExpectedValue condition={condition} field={live} change={value => { setCondition({ ...condition, value }); setError(""); }} />}
       {condition && <>
-        <label className="grid gap-1 text-sm font-medium">Si la réponse ne correspond pas
-          <Select value={action} onChange={e => setAction(e.target.value as Rule["action"])}>
-            {Object.entries(actions).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </Select>
-        </label>
         <p aria-live="polite" className="rounded-xl bg-secondary p-3 text-sm">
           <RuleSummary rule={{ key: "", label: "", mode: "ALL", action, conditions: [{ ...condition, fieldKey: field.key }] }} fields={[live]} />
         </p>
-        <p className="text-sm text-muted-foreground">Aucun dossier n’est refusé automatiquement : la décision reste humaine.</p>
+        <p className="text-sm text-muted-foreground">Une réponse différente ou absente refuse le dossier. Le mail de refus part après le délai prévu : vous pouvez repêcher le dossier d’ici là.</p>
       </>}
       {notice && <p className="text-xs text-muted-foreground">{notice}</p>}
     </div>}

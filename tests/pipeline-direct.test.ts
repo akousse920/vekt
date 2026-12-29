@@ -246,9 +246,40 @@ test("direct pipeline follows the shared human-review policy and records provena
         applicationAnswers: { create: [{ fieldId: diplomaField.id, value: "Master" }, { fieldId: experienceField.id, value: "1" }] } },
     });
     await runEvaluationPipelineDirect(formCandidate.id);
-    const formResult = await prisma.candidate.findUniqueOrThrow({ where: { id: formCandidate.id }, include: { decisionReasons: true } });
-    assert.equal(formResult.status, "NEEDS_REVIEW");
+    const formResult = await prisma.candidate.findUniqueOrThrow({ where: { id: formCandidate.id }, include: { decisionReasons: true, evaluation: true } });
+    assert.equal(formResult.status, "REJECTED");
+    assert.equal(formResult.evaluation, null);
     assert.ok(formResult.decisionReasons.some((reason) => reason.ruleId === formRule.id && reason.stage === "APPLICATION_FORM"));
+
+    const durableFormCandidate = await prisma.candidate.create({
+      data: { name: "Jane Example", email: "durable-form-rule@example.test", resumePath: "/api/uploads/durable-form-rule.pdf", jobId: formJob.id,
+        applicationAnswers: { create: [{ fieldId: diplomaField.id, value: "Autre" }] } },
+    });
+    const formEvents: { data: { emailType: string } }[] = [];
+    await durableHandler({
+      event: { data: { candidateId: durableFormCandidate.id } },
+      step: {
+        run: async (_name: string, operation: () => Promise<unknown>) => operation(),
+        sendEvent: async (_name: string, event: { data: { emailType: string } }) => { formEvents.push(event); },
+      },
+    });
+    assert.equal((await prisma.candidate.findUniqueOrThrow({ where: { id: durableFormCandidate.id } })).status, "REJECTED");
+    assert.equal(formEvents[0]?.data.emailType, "REJECTED");
+
+    process.env.AI_PROVIDER = "none";
+    const ageJob = await prisma.job.create({ data: { slug: "age-test", title: "Caissier", description: "Caisse" } });
+    const ageField = await prisma.applicationField.create({
+      data: { jobId: ageJob.id, key: "annee_naissance", label: "Année de naissance", type: "BIRTH_YEAR", minValue: 18, maxValue: 30, flagOutsideRange: true },
+    });
+    const ageCandidate = await prisma.candidate.create({
+      data: { name: "Jane Example", email: "age@example.test", resumePath: "/api/uploads/age.pdf", jobId: ageJob.id,
+        applicationAnswers: { create: [{ fieldId: ageField.id, value: "1960" }] },
+        flags: { create: [{ fieldId: ageField.id, detail: "Année de naissance hors plage" }] } },
+    });
+    await runEvaluationPipelineDirect(ageCandidate.id);
+    const ageResult = await prisma.candidate.findUniqueOrThrow({ where: { id: ageCandidate.id }, include: { decisionReasons: true } });
+    assert.equal(ageResult.status, "NEEDS_REVIEW");
+    assert.ok(ageResult.decisionReasons.some((reason) => reason.stage === "AGE"));
 
     process.env.AI_PROVIDER = "mock";
 
