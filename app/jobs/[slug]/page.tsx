@@ -57,6 +57,7 @@ export default async function JobApplyPage({
       description: true,
       location: true,
       applicationDeadline: true,
+      duplicatePolicy: true,
       applicationFields: {
         orderBy: { order: "asc" },
         select: { id: true, key: true, label: true, type: true, required: true, options: true, minValue: true, maxValue: true, flagOutsideRange: true, maxFiles: true },

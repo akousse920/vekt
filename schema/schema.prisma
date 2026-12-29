@@ -18,6 +18,8 @@ model Job {
   isActive            Boolean             @default(true)
   notifyOnApplication Boolean             @default(true)
   applicationDeadline DateTime?
+  /// What happens when the same e-mail address applies twice to this job.
+  duplicatePolicy     DuplicatePolicy     @default(BLOCK)
   createdAt           DateTime            @default(now())
   updatedAt           DateTime            @updatedAt
   candidates          Candidate[]
@@ -195,6 +197,28 @@ model Candidate {
   decisionReasons      DecisionReason[]
   applicationAnswers   ApplicationAnswer[]
   flags                CandidateFlag[]
+  interview            Interview?
+}
+
+/// Interview the recruiter scheduled; the candidate is told by e-mail.
+model Interview {
+  id          String    @id @default(cuid())
+  candidateId String    @unique
+  candidate   Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  scheduledAt DateTime
+  location    String
+  details     String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+enum DuplicatePolicy {
+  /// A second application is refused when submitted.
+  BLOCK
+  /// Every application from that person to the job is rejected.
+  REJECT_ALL
+  /// Several applications are accepted.
+  ALLOW
 }
 
 model DecisionReason {
@@ -330,4 +354,5 @@ enum EmailType {
   REJECTED
   ACCEPTED
   DATA_RETENTION_WARNING
+  INTERVIEW
 }

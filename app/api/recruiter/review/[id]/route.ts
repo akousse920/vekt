@@ -80,8 +80,9 @@ export async function PATCH(
     if (inngestConfigured) {
       // Cancel any pending status email for this candidate, then schedule the new one
       // delayed by the configured hours via the sendDelayedStatusEmail Inngest function.
+      // An acceptance usually follows the interview: tell the candidate at once.
       const delaySetting = await prisma.setting.findUnique({ where: { key: "STATUS_EMAIL_DELAY_HOURS" } });
-      const delayHours = delaySetting ? parseInt(delaySetting.value, 10) : 48;
+      const delayHours = emailTypeName === "ACCEPTED" ? 0 : delaySetting ? parseInt(delaySetting.value, 10) : 48;
 
       inngest
         .send([

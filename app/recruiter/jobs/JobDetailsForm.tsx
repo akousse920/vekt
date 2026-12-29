@@ -16,6 +16,7 @@ type InitialJob = {
   threshold: number;
   isActive: boolean;
   notifyOnApplication: boolean;
+  duplicatePolicy: "BLOCK" | "REJECT_ALL" | "ALLOW";
   applicationDeadline: string | null;
 };
 
@@ -43,6 +44,7 @@ export default function JobDetailsForm({ job, aiEnabled }: { job?: InitialJob; a
       customPrompt: aiEnabled ? String(form.get("customPrompt") ?? "") : job?.customPrompt ?? undefined,
       threshold: aiEnabled ? Number(form.get("threshold") ?? 75) : job?.threshold ?? 75,
       notifyOnApplication,
+      duplicatePolicy: String(form.get("duplicatePolicy") ?? "BLOCK"),
       applicationDeadlineDate: String(form.get("applicationDeadlineDate") || "") || null,
     };
     try {
@@ -124,6 +126,15 @@ export default function JobDetailsForm({ job, aiEnabled }: { job?: InitialJob; a
             </div>
           </div>
         )}
+        <div className="space-y-2">
+          <Label htmlFor="job-duplicates">Candidatures multiples d’une même personne</Label>
+          <select id="job-duplicates" name="duplicatePolicy" defaultValue={job?.duplicatePolicy ?? "BLOCK"} className="h-12 w-full max-w-xl rounded-xl border border-input bg-white px-3 text-base">
+            <option value="BLOCK">Refusées au dépôt : la deuxième candidature est bloquée</option>
+            <option value="REJECT_ALL">Éliminatoires : toutes les candidatures de la personne sont refusées</option>
+            <option value="ALLOW">Autorisées</option>
+          </select>
+          <p className="text-sm text-muted-foreground">Une même personne est reconnue à son adresse e-mail. La règle est annoncée aux candidats sur l’offre.</p>
+        </div>
         <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#d8e0e8] bg-[#f7f8fa] p-4">
           <input
             type="checkbox"

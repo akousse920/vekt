@@ -13,7 +13,7 @@ export default async function EditJobPage({ params }: { params: Promise<{ jobId:
   const { jobId } = await params;
   const job = await prisma.job.findFirst({
     where: { id: jobId, ...(!isAdmin ? { createdById: session.user?.id } : {}) },
-    select: { id: true, title: true, location: true, description: true, customPrompt: true, threshold: true, isActive: true, notifyOnApplication: true, applicationDeadline: true },
+    select: { id: true, title: true, location: true, description: true, customPrompt: true, threshold: true, isActive: true, notifyOnApplication: true, duplicatePolicy: true, applicationDeadline: true },
   });
   if (!job) notFound();
   return (

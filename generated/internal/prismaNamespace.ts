@@ -410,6 +410,7 @@ export const ModelName = {
   ApplicationRule: 'ApplicationRule',
   CandidateFlag: 'CandidateFlag',
   Candidate: 'Candidate',
+  Interview: 'Interview',
   DecisionReason: 'DecisionReason',
   Evaluation: 'Evaluation',
   User: 'User',
@@ -431,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "job" | "screeningQuestion" | "screeningRule" | "rubricCriterion" | "screeningOption" | "candidateAnswer" | "candidateTextAnswer" | "jobView" | "applicationField" | "applicationAnswer" | "applicationRule" | "candidateFlag" | "candidate" | "decisionReason" | "evaluation" | "user" | "setting" | "emailTemplate" | "emailLog"
+    modelProps: "job" | "screeningQuestion" | "screeningRule" | "rubricCriterion" | "screeningOption" | "candidateAnswer" | "candidateTextAnswer" | "jobView" | "applicationField" | "applicationAnswer" | "applicationRule" | "candidateFlag" | "candidate" | "interview" | "decisionReason" | "evaluation" | "user" | "setting" | "emailTemplate" | "emailLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1397,6 +1398,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Interview: {
+      payload: Prisma.$InterviewPayload<ExtArgs>
+      fields: Prisma.InterviewFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InterviewFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InterviewFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewPayload>
+        }
+        findFirst: {
+          args: Prisma.InterviewFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InterviewFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewPayload>
+        }
+        findMany: {
+          args: Prisma.InterviewFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewPayload>[]
+        }
+        create: {
+          args: Prisma.InterviewCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewPayload>
+        }
+        createMany: {
+          args: Prisma.InterviewCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InterviewCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewPayload>[]
+        }
+        delete: {
+          args: Prisma.InterviewDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewPayload>
+        }
+        update: {
+          args: Prisma.InterviewUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewPayload>
+        }
+        deleteMany: {
+          args: Prisma.InterviewDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InterviewUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InterviewUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewPayload>[]
+        }
+        upsert: {
+          args: Prisma.InterviewUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewPayload>
+        }
+        aggregate: {
+          args: Prisma.InterviewAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInterview>
+        }
+        groupBy: {
+          args: Prisma.InterviewGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InterviewGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InterviewCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InterviewCountAggregateOutputType> | number
+        }
+      }
+    }
     DecisionReason: {
       payload: Prisma.$DecisionReasonPayload<ExtArgs>
       fields: Prisma.DecisionReasonFieldRefs
@@ -1891,6 +1966,7 @@ export const JobScalarFieldEnum = {
   isActive: 'isActive',
   notifyOnApplication: 'notifyOnApplication',
   applicationDeadline: 'applicationDeadline',
+  duplicatePolicy: 'duplicatePolicy',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   createdById: 'createdById'
@@ -2048,6 +2124,19 @@ export const CandidateScalarFieldEnum = {
 export type CandidateScalarFieldEnum = (typeof CandidateScalarFieldEnum)[keyof typeof CandidateScalarFieldEnum]
 
 
+export const InterviewScalarFieldEnum = {
+  id: 'id',
+  candidateId: 'candidateId',
+  scheduledAt: 'scheduledAt',
+  location: 'location',
+  details: 'details',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InterviewScalarFieldEnum = (typeof InterviewScalarFieldEnum)[keyof typeof InterviewScalarFieldEnum]
+
+
 export const DecisionReasonScalarFieldEnum = {
   id: 'id',
   candidateId: 'candidateId',
@@ -2199,6 +2288,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'DuplicatePolicy'
+ */
+export type EnumDuplicatePolicyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DuplicatePolicy'>
+    
+
+
+/**
+ * Reference to a field of type 'DuplicatePolicy[]'
+ */
+export type ListEnumDuplicatePolicyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DuplicatePolicy[]'>
     
 
 
@@ -2477,6 +2580,7 @@ export type GlobalOmitConfig = {
   applicationRule?: Prisma.ApplicationRuleOmit
   candidateFlag?: Prisma.CandidateFlagOmit
   candidate?: Prisma.CandidateOmit
+  interview?: Prisma.InterviewOmit
   decisionReason?: Prisma.DecisionReasonOmit
   evaluation?: Prisma.EvaluationOmit
   user?: Prisma.UserOmit

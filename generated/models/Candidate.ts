@@ -262,6 +262,7 @@ export type CandidateWhereInput = {
   decisionReasons?: Prisma.DecisionReasonListRelationFilter
   applicationAnswers?: Prisma.ApplicationAnswerListRelationFilter
   flags?: Prisma.CandidateFlagListRelationFilter
+  interview?: Prisma.XOR<Prisma.InterviewNullableScalarRelationFilter, Prisma.InterviewWhereInput> | null
 }
 
 export type CandidateOrderByWithRelationInput = {
@@ -287,6 +288,7 @@ export type CandidateOrderByWithRelationInput = {
   decisionReasons?: Prisma.DecisionReasonOrderByRelationAggregateInput
   applicationAnswers?: Prisma.ApplicationAnswerOrderByRelationAggregateInput
   flags?: Prisma.CandidateFlagOrderByRelationAggregateInput
+  interview?: Prisma.InterviewOrderByWithRelationInput
 }
 
 export type CandidateWhereUniqueInput = Prisma.AtLeast<{
@@ -315,6 +317,7 @@ export type CandidateWhereUniqueInput = Prisma.AtLeast<{
   decisionReasons?: Prisma.DecisionReasonListRelationFilter
   applicationAnswers?: Prisma.ApplicationAnswerListRelationFilter
   flags?: Prisma.CandidateFlagListRelationFilter
+  interview?: Prisma.XOR<Prisma.InterviewNullableScalarRelationFilter, Prisma.InterviewWhereInput> | null
 }, "id">
 
 export type CandidateOrderByWithAggregationInput = {
@@ -379,6 +382,7 @@ export type CandidateCreateInput = {
   decisionReasons?: Prisma.DecisionReasonCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateInput = {
@@ -403,6 +407,7 @@ export type CandidateUncheckedCreateInput = {
   decisionReasons?: Prisma.DecisionReasonUncheckedCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagUncheckedCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewUncheckedCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateUpdateInput = {
@@ -427,6 +432,7 @@ export type CandidateUpdateInput = {
   decisionReasons?: Prisma.DecisionReasonUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateInput = {
@@ -451,6 +457,7 @@ export type CandidateUncheckedUpdateInput = {
   decisionReasons?: Prisma.DecisionReasonUncheckedUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUncheckedUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUncheckedUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateCreateManyInput = {
@@ -671,6 +678,20 @@ export type EnumCandidateStatusFieldUpdateOperationsInput = {
   set?: $Enums.CandidateStatus
 }
 
+export type CandidateCreateNestedOneWithoutInterviewInput = {
+  create?: Prisma.XOR<Prisma.CandidateCreateWithoutInterviewInput, Prisma.CandidateUncheckedCreateWithoutInterviewInput>
+  connectOrCreate?: Prisma.CandidateCreateOrConnectWithoutInterviewInput
+  connect?: Prisma.CandidateWhereUniqueInput
+}
+
+export type CandidateUpdateOneRequiredWithoutInterviewNestedInput = {
+  create?: Prisma.XOR<Prisma.CandidateCreateWithoutInterviewInput, Prisma.CandidateUncheckedCreateWithoutInterviewInput>
+  connectOrCreate?: Prisma.CandidateCreateOrConnectWithoutInterviewInput
+  upsert?: Prisma.CandidateUpsertWithoutInterviewInput
+  connect?: Prisma.CandidateWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CandidateUpdateToOneWithWhereWithoutInterviewInput, Prisma.CandidateUpdateWithoutInterviewInput>, Prisma.CandidateUncheckedUpdateWithoutInterviewInput>
+}
+
 export type CandidateCreateNestedOneWithoutDecisionReasonsInput = {
   create?: Prisma.XOR<Prisma.CandidateCreateWithoutDecisionReasonsInput, Prisma.CandidateUncheckedCreateWithoutDecisionReasonsInput>
   connectOrCreate?: Prisma.CandidateCreateOrConnectWithoutDecisionReasonsInput
@@ -734,6 +755,7 @@ export type CandidateCreateWithoutJobInput = {
   decisionReasons?: Prisma.DecisionReasonCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutJobInput = {
@@ -757,6 +779,7 @@ export type CandidateUncheckedCreateWithoutJobInput = {
   decisionReasons?: Prisma.DecisionReasonUncheckedCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagUncheckedCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewUncheckedCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutJobInput = {
@@ -826,6 +849,7 @@ export type CandidateCreateWithoutAnswersInput = {
   decisionReasons?: Prisma.DecisionReasonCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutAnswersInput = {
@@ -849,6 +873,7 @@ export type CandidateUncheckedCreateWithoutAnswersInput = {
   decisionReasons?: Prisma.DecisionReasonUncheckedCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagUncheckedCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewUncheckedCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutAnswersInput = {
@@ -888,6 +913,7 @@ export type CandidateUpdateWithoutAnswersInput = {
   decisionReasons?: Prisma.DecisionReasonUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutAnswersInput = {
@@ -911,6 +937,7 @@ export type CandidateUncheckedUpdateWithoutAnswersInput = {
   decisionReasons?: Prisma.DecisionReasonUncheckedUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUncheckedUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUncheckedUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateCreateWithoutTextAnswersInput = {
@@ -934,6 +961,7 @@ export type CandidateCreateWithoutTextAnswersInput = {
   decisionReasons?: Prisma.DecisionReasonCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutTextAnswersInput = {
@@ -957,6 +985,7 @@ export type CandidateUncheckedCreateWithoutTextAnswersInput = {
   decisionReasons?: Prisma.DecisionReasonUncheckedCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagUncheckedCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewUncheckedCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutTextAnswersInput = {
@@ -996,6 +1025,7 @@ export type CandidateUpdateWithoutTextAnswersInput = {
   decisionReasons?: Prisma.DecisionReasonUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutTextAnswersInput = {
@@ -1019,6 +1049,7 @@ export type CandidateUncheckedUpdateWithoutTextAnswersInput = {
   decisionReasons?: Prisma.DecisionReasonUncheckedUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUncheckedUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUncheckedUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateCreateWithoutApplicationAnswersInput = {
@@ -1042,6 +1073,7 @@ export type CandidateCreateWithoutApplicationAnswersInput = {
   textAnswers?: Prisma.CandidateTextAnswerCreateNestedManyWithoutCandidateInput
   decisionReasons?: Prisma.DecisionReasonCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutApplicationAnswersInput = {
@@ -1065,6 +1097,7 @@ export type CandidateUncheckedCreateWithoutApplicationAnswersInput = {
   textAnswers?: Prisma.CandidateTextAnswerUncheckedCreateNestedManyWithoutCandidateInput
   decisionReasons?: Prisma.DecisionReasonUncheckedCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagUncheckedCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewUncheckedCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutApplicationAnswersInput = {
@@ -1104,6 +1137,7 @@ export type CandidateUpdateWithoutApplicationAnswersInput = {
   textAnswers?: Prisma.CandidateTextAnswerUpdateManyWithoutCandidateNestedInput
   decisionReasons?: Prisma.DecisionReasonUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutApplicationAnswersInput = {
@@ -1127,6 +1161,7 @@ export type CandidateUncheckedUpdateWithoutApplicationAnswersInput = {
   textAnswers?: Prisma.CandidateTextAnswerUncheckedUpdateManyWithoutCandidateNestedInput
   decisionReasons?: Prisma.DecisionReasonUncheckedUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUncheckedUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUncheckedUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateCreateWithoutFlagsInput = {
@@ -1150,6 +1185,7 @@ export type CandidateCreateWithoutFlagsInput = {
   textAnswers?: Prisma.CandidateTextAnswerCreateNestedManyWithoutCandidateInput
   decisionReasons?: Prisma.DecisionReasonCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutFlagsInput = {
@@ -1173,6 +1209,7 @@ export type CandidateUncheckedCreateWithoutFlagsInput = {
   textAnswers?: Prisma.CandidateTextAnswerUncheckedCreateNestedManyWithoutCandidateInput
   decisionReasons?: Prisma.DecisionReasonUncheckedCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewUncheckedCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutFlagsInput = {
@@ -1212,6 +1249,7 @@ export type CandidateUpdateWithoutFlagsInput = {
   textAnswers?: Prisma.CandidateTextAnswerUpdateManyWithoutCandidateNestedInput
   decisionReasons?: Prisma.DecisionReasonUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutFlagsInput = {
@@ -1235,6 +1273,119 @@ export type CandidateUncheckedUpdateWithoutFlagsInput = {
   textAnswers?: Prisma.CandidateTextAnswerUncheckedUpdateManyWithoutCandidateNestedInput
   decisionReasons?: Prisma.DecisionReasonUncheckedUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUncheckedUpdateOneWithoutCandidateNestedInput
+}
+
+export type CandidateCreateWithoutInterviewInput = {
+  id?: string
+  name: string
+  email: string
+  resumePath: string
+  resumeText?: string
+  status?: $Enums.CandidateStatus
+  appliedAt?: Date | string
+  updatedAt?: Date | string
+  consentGiven?: boolean
+  consentAt?: Date | string | null
+  criteriaDeclaredAt?: Date | string | null
+  privacyPolicyVersion?: string | null
+  emailOptOut?: boolean
+  job?: Prisma.JobCreateNestedOneWithoutCandidatesInput
+  evaluation?: Prisma.EvaluationCreateNestedOneWithoutCandidateInput
+  emailLogs?: Prisma.EmailLogCreateNestedManyWithoutCandidateInput
+  answers?: Prisma.CandidateAnswerCreateNestedManyWithoutCandidateInput
+  textAnswers?: Prisma.CandidateTextAnswerCreateNestedManyWithoutCandidateInput
+  decisionReasons?: Prisma.DecisionReasonCreateNestedManyWithoutCandidateInput
+  applicationAnswers?: Prisma.ApplicationAnswerCreateNestedManyWithoutCandidateInput
+  flags?: Prisma.CandidateFlagCreateNestedManyWithoutCandidateInput
+}
+
+export type CandidateUncheckedCreateWithoutInterviewInput = {
+  id?: string
+  name: string
+  email: string
+  resumePath: string
+  resumeText?: string
+  status?: $Enums.CandidateStatus
+  appliedAt?: Date | string
+  updatedAt?: Date | string
+  jobId?: string | null
+  consentGiven?: boolean
+  consentAt?: Date | string | null
+  criteriaDeclaredAt?: Date | string | null
+  privacyPolicyVersion?: string | null
+  emailOptOut?: boolean
+  evaluation?: Prisma.EvaluationUncheckedCreateNestedOneWithoutCandidateInput
+  emailLogs?: Prisma.EmailLogUncheckedCreateNestedManyWithoutCandidateInput
+  answers?: Prisma.CandidateAnswerUncheckedCreateNestedManyWithoutCandidateInput
+  textAnswers?: Prisma.CandidateTextAnswerUncheckedCreateNestedManyWithoutCandidateInput
+  decisionReasons?: Prisma.DecisionReasonUncheckedCreateNestedManyWithoutCandidateInput
+  applicationAnswers?: Prisma.ApplicationAnswerUncheckedCreateNestedManyWithoutCandidateInput
+  flags?: Prisma.CandidateFlagUncheckedCreateNestedManyWithoutCandidateInput
+}
+
+export type CandidateCreateOrConnectWithoutInterviewInput = {
+  where: Prisma.CandidateWhereUniqueInput
+  create: Prisma.XOR<Prisma.CandidateCreateWithoutInterviewInput, Prisma.CandidateUncheckedCreateWithoutInterviewInput>
+}
+
+export type CandidateUpsertWithoutInterviewInput = {
+  update: Prisma.XOR<Prisma.CandidateUpdateWithoutInterviewInput, Prisma.CandidateUncheckedUpdateWithoutInterviewInput>
+  create: Prisma.XOR<Prisma.CandidateCreateWithoutInterviewInput, Prisma.CandidateUncheckedCreateWithoutInterviewInput>
+  where?: Prisma.CandidateWhereInput
+}
+
+export type CandidateUpdateToOneWithWhereWithoutInterviewInput = {
+  where?: Prisma.CandidateWhereInput
+  data: Prisma.XOR<Prisma.CandidateUpdateWithoutInterviewInput, Prisma.CandidateUncheckedUpdateWithoutInterviewInput>
+}
+
+export type CandidateUpdateWithoutInterviewInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  resumePath?: Prisma.StringFieldUpdateOperationsInput | string
+  resumeText?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumCandidateStatusFieldUpdateOperationsInput | $Enums.CandidateStatus
+  appliedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consentGiven?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  criteriaDeclaredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyPolicyVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  job?: Prisma.JobUpdateOneWithoutCandidatesNestedInput
+  evaluation?: Prisma.EvaluationUpdateOneWithoutCandidateNestedInput
+  emailLogs?: Prisma.EmailLogUpdateManyWithoutCandidateNestedInput
+  answers?: Prisma.CandidateAnswerUpdateManyWithoutCandidateNestedInput
+  textAnswers?: Prisma.CandidateTextAnswerUpdateManyWithoutCandidateNestedInput
+  decisionReasons?: Prisma.DecisionReasonUpdateManyWithoutCandidateNestedInput
+  applicationAnswers?: Prisma.ApplicationAnswerUpdateManyWithoutCandidateNestedInput
+  flags?: Prisma.CandidateFlagUpdateManyWithoutCandidateNestedInput
+}
+
+export type CandidateUncheckedUpdateWithoutInterviewInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  resumePath?: Prisma.StringFieldUpdateOperationsInput | string
+  resumeText?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumCandidateStatusFieldUpdateOperationsInput | $Enums.CandidateStatus
+  appliedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentGiven?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  criteriaDeclaredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyPolicyVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailOptOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.EvaluationUncheckedUpdateOneWithoutCandidateNestedInput
+  emailLogs?: Prisma.EmailLogUncheckedUpdateManyWithoutCandidateNestedInput
+  answers?: Prisma.CandidateAnswerUncheckedUpdateManyWithoutCandidateNestedInput
+  textAnswers?: Prisma.CandidateTextAnswerUncheckedUpdateManyWithoutCandidateNestedInput
+  decisionReasons?: Prisma.DecisionReasonUncheckedUpdateManyWithoutCandidateNestedInput
+  applicationAnswers?: Prisma.ApplicationAnswerUncheckedUpdateManyWithoutCandidateNestedInput
+  flags?: Prisma.CandidateFlagUncheckedUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateCreateWithoutDecisionReasonsInput = {
@@ -1258,6 +1409,7 @@ export type CandidateCreateWithoutDecisionReasonsInput = {
   textAnswers?: Prisma.CandidateTextAnswerCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutDecisionReasonsInput = {
@@ -1281,6 +1433,7 @@ export type CandidateUncheckedCreateWithoutDecisionReasonsInput = {
   textAnswers?: Prisma.CandidateTextAnswerUncheckedCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagUncheckedCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewUncheckedCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutDecisionReasonsInput = {
@@ -1320,6 +1473,7 @@ export type CandidateUpdateWithoutDecisionReasonsInput = {
   textAnswers?: Prisma.CandidateTextAnswerUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutDecisionReasonsInput = {
@@ -1343,6 +1497,7 @@ export type CandidateUncheckedUpdateWithoutDecisionReasonsInput = {
   textAnswers?: Prisma.CandidateTextAnswerUncheckedUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUncheckedUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUncheckedUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateCreateWithoutEvaluationInput = {
@@ -1366,6 +1521,7 @@ export type CandidateCreateWithoutEvaluationInput = {
   decisionReasons?: Prisma.DecisionReasonCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutEvaluationInput = {
@@ -1389,6 +1545,7 @@ export type CandidateUncheckedCreateWithoutEvaluationInput = {
   decisionReasons?: Prisma.DecisionReasonUncheckedCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagUncheckedCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewUncheckedCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutEvaluationInput = {
@@ -1428,6 +1585,7 @@ export type CandidateUpdateWithoutEvaluationInput = {
   decisionReasons?: Prisma.DecisionReasonUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutEvaluationInput = {
@@ -1451,6 +1609,7 @@ export type CandidateUncheckedUpdateWithoutEvaluationInput = {
   decisionReasons?: Prisma.DecisionReasonUncheckedUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUncheckedUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUncheckedUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateCreateWithoutEmailLogsInput = {
@@ -1474,6 +1633,7 @@ export type CandidateCreateWithoutEmailLogsInput = {
   decisionReasons?: Prisma.DecisionReasonCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutEmailLogsInput = {
@@ -1497,6 +1657,7 @@ export type CandidateUncheckedCreateWithoutEmailLogsInput = {
   decisionReasons?: Prisma.DecisionReasonUncheckedCreateNestedManyWithoutCandidateInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedCreateNestedManyWithoutCandidateInput
   flags?: Prisma.CandidateFlagUncheckedCreateNestedManyWithoutCandidateInput
+  interview?: Prisma.InterviewUncheckedCreateNestedOneWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutEmailLogsInput = {
@@ -1536,6 +1697,7 @@ export type CandidateUpdateWithoutEmailLogsInput = {
   decisionReasons?: Prisma.DecisionReasonUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutEmailLogsInput = {
@@ -1559,6 +1721,7 @@ export type CandidateUncheckedUpdateWithoutEmailLogsInput = {
   decisionReasons?: Prisma.DecisionReasonUncheckedUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUncheckedUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUncheckedUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateCreateManyJobInput = {
@@ -1598,6 +1761,7 @@ export type CandidateUpdateWithoutJobInput = {
   decisionReasons?: Prisma.DecisionReasonUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutJobInput = {
@@ -1621,6 +1785,7 @@ export type CandidateUncheckedUpdateWithoutJobInput = {
   decisionReasons?: Prisma.DecisionReasonUncheckedUpdateManyWithoutCandidateNestedInput
   applicationAnswers?: Prisma.ApplicationAnswerUncheckedUpdateManyWithoutCandidateNestedInput
   flags?: Prisma.CandidateFlagUncheckedUpdateManyWithoutCandidateNestedInput
+  interview?: Prisma.InterviewUncheckedUpdateOneWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateManyWithoutJobInput = {
@@ -1738,6 +1903,7 @@ export type CandidateSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   decisionReasons?: boolean | Prisma.Candidate$decisionReasonsArgs<ExtArgs>
   applicationAnswers?: boolean | Prisma.Candidate$applicationAnswersArgs<ExtArgs>
   flags?: boolean | Prisma.Candidate$flagsArgs<ExtArgs>
+  interview?: boolean | Prisma.Candidate$interviewArgs<ExtArgs>
   _count?: boolean | Prisma.CandidateCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["candidate"]>
 
@@ -1804,6 +1970,7 @@ export type CandidateInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   decisionReasons?: boolean | Prisma.Candidate$decisionReasonsArgs<ExtArgs>
   applicationAnswers?: boolean | Prisma.Candidate$applicationAnswersArgs<ExtArgs>
   flags?: boolean | Prisma.Candidate$flagsArgs<ExtArgs>
+  interview?: boolean | Prisma.Candidate$interviewArgs<ExtArgs>
   _count?: boolean | Prisma.CandidateCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CandidateIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1824,6 +1991,7 @@ export type $CandidatePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     decisionReasons: Prisma.$DecisionReasonPayload<ExtArgs>[]
     applicationAnswers: Prisma.$ApplicationAnswerPayload<ExtArgs>[]
     flags: Prisma.$CandidateFlagPayload<ExtArgs>[]
+    interview: Prisma.$InterviewPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2242,6 +2410,7 @@ export interface Prisma__CandidateClient<T, Null = never, ExtArgs extends runtim
   decisionReasons<T extends Prisma.Candidate$decisionReasonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Candidate$decisionReasonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DecisionReasonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   applicationAnswers<T extends Prisma.Candidate$applicationAnswersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Candidate$applicationAnswersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationAnswerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   flags<T extends Prisma.Candidate$flagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Candidate$flagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CandidateFlagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  interview<T extends Prisma.Candidate$interviewArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Candidate$interviewArgs<ExtArgs>>): Prisma.Prisma__InterviewClient<runtime.Types.Result.GetResult<Prisma.$InterviewPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2865,6 +3034,25 @@ export type Candidate$flagsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.CandidateFlagScalarFieldEnum | Prisma.CandidateFlagScalarFieldEnum[]
+}
+
+/**
+ * Candidate.interview
+ */
+export type Candidate$interviewArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Interview
+   */
+  select?: Prisma.InterviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Interview
+   */
+  omit?: Prisma.InterviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewInclude<ExtArgs> | null
+  where?: Prisma.InterviewWhereInput
 }
 
 /**

@@ -64,6 +64,7 @@ export const ModelName = {
   ApplicationRule: 'ApplicationRule',
   CandidateFlag: 'CandidateFlag',
   Candidate: 'Candidate',
+  Interview: 'Interview',
   DecisionReason: 'DecisionReason',
   Evaluation: 'Evaluation',
   User: 'User',
@@ -99,6 +100,7 @@ export const JobScalarFieldEnum = {
   isActive: 'isActive',
   notifyOnApplication: 'notifyOnApplication',
   applicationDeadline: 'applicationDeadline',
+  duplicatePolicy: 'duplicatePolicy',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   createdById: 'createdById'
@@ -254,6 +256,19 @@ export const CandidateScalarFieldEnum = {
 } as const
 
 export type CandidateScalarFieldEnum = (typeof CandidateScalarFieldEnum)[keyof typeof CandidateScalarFieldEnum]
+
+
+export const InterviewScalarFieldEnum = {
+  id: 'id',
+  candidateId: 'candidateId',
+  scheduledAt: 'scheduledAt',
+  location: 'location',
+  details: 'details',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InterviewScalarFieldEnum = (typeof InterviewScalarFieldEnum)[keyof typeof InterviewScalarFieldEnum]
 
 
 export const DecisionReasonScalarFieldEnum = {

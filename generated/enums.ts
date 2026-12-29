@@ -9,6 +9,15 @@
 * 🟢 You can import this file directly.
 */
 
+export const DuplicatePolicy = {
+  BLOCK: 'BLOCK',
+  REJECT_ALL: 'REJECT_ALL',
+  ALLOW: 'ALLOW'
+} as const
+
+export type DuplicatePolicy = (typeof DuplicatePolicy)[keyof typeof DuplicatePolicy]
+
+
 export const QuestionType = {
   SINGLE: 'SINGLE',
   MULTIPLE: 'MULTIPLE',
@@ -79,7 +88,8 @@ export const EmailType = {
   SHORTLISTED: 'SHORTLISTED',
   REJECTED: 'REJECTED',
   ACCEPTED: 'ACCEPTED',
-  DATA_RETENTION_WARNING: 'DATA_RETENTION_WARNING'
+  DATA_RETENTION_WARNING: 'DATA_RETENTION_WARNING',
+  INTERVIEW: 'INTERVIEW'
 } as const
 
 export type EmailType = (typeof EmailType)[keyof typeof EmailType]

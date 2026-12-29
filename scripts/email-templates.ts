@@ -1,11 +1,13 @@
 /**
  * Default (French) candidate email templates, inserted by scripts/seed.ts.
  * Placeholders: {{candidateName}}, {{jobTitle}}, {{companyName}},
- * {{statusPageUrl}}, {{retentionDate}}. Admins can edit them afterwards.
+ * {{statusPageUrl}}, {{retentionDate}}, {{rejectionReasons}} (refusal only) and
+ * {{interviewDate}}, {{interviewLocation}}, {{interviewDetails}} (interview only).
+ * Admins can edit them afterwards.
  */
 import { EmailType } from "../generated/enums";
 
-function layout(header: string, title: string, paragraphs: string[], button: string, footer: string): string {
+function layout(header: string, title: string, paragraphs: string[], button: string, footer: string, extra = ""): string {
   const body = paragraphs
     .map((text, i) => `    <p style="font-size:15px;color:#374151;line-height:1.6;margin:0 0 ${i === paragraphs.length - 1 ? 32 : 16}px;">${text}</p>`)
     .join("\n");
@@ -17,7 +19,7 @@ function layout(header: string, title: string, paragraphs: string[], button: str
     <h1 style="font-size:20px;font-weight:600;color:#111827;margin:0 0 24px;">${title}</h1>
     <p style="font-size:15px;color:#374151;line-height:1.6;margin:0 0 16px;">Bonjour {{candidateName}},</p>
 ${body}
-    <div style="text-align:center;margin:0 0 32px;">
+${extra}    <div style="text-align:center;margin:0 0 32px;">
       <a href="{{statusPageUrl}}" style="background:#0f172a;color:#fff;text-decoration:none;padding:12px 28px;border-radius:6px;font-size:14px;font-weight:500;display:inline-block;">
         ${button}
       </a>
@@ -53,13 +55,23 @@ export const DEFAULT_EMAIL_TEMPLATES: { type: EmailType; subject: string; body: 
     body: layout("{{companyName}}", "Suite donnée à votre candidature", [
       "Merci d’avoir pris le temps de postuler au poste de <strong>{{jobTitle}}</strong>. Après examen attentif, nous ne donnerons pas suite à votre candidature pour le moment.",
       "Nous vous remercions de l’intérêt que vous portez à {{companyName}} et vous encourageons à postuler à nos futures offres.",
-    ], STATUS_BUTTON, FOOTER),
+    ], STATUS_BUTTON, FOOTER, "{{rejectionReasons}}"),
   },
   {
     type: EmailType.ACCEPTED,
     subject: "Félicitations, votre candidature au poste de {{jobTitle}} est retenue",
     body: layout("{{companyName}}", "Félicitations !", [
       "Nous avons le plaisir de vous annoncer que votre candidature au poste de <strong>{{jobTitle}}</strong> a été retenue. Un membre de notre équipe vous contactera très prochainement pour vous présenter les prochaines étapes.",
+    ], STATUS_BUTTON, FOOTER),
+  },
+  {
+    type: EmailType.INTERVIEW,
+    subject: "Convocation à un entretien - {{jobTitle}}",
+    body: layout("{{companyName}}", "Convocation à un entretien", [
+      "Suite à l’examen de votre candidature au poste de <strong>{{jobTitle}}</strong>, nous avons le plaisir de vous convier à un entretien.",
+      "<strong>Date :</strong> {{interviewDate}}<br><strong>Lieu :</strong> {{interviewLocation}}",
+      "{{interviewDetails}}",
+      "Merci de vous présenter quelques minutes à l’avance, muni(e) d’une pièce d’identité. En cas d’empêchement, prévenez-nous au plus vite.",
     ], STATUS_BUTTON, FOOTER),
   },
   {

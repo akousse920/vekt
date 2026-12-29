@@ -45,6 +45,7 @@ export type JobMinAggregateOutputType = {
   isActive: boolean | null
   notifyOnApplication: boolean | null
   applicationDeadline: Date | null
+  duplicatePolicy: $Enums.DuplicatePolicy | null
   createdAt: Date | null
   updatedAt: Date | null
   createdById: string | null
@@ -61,6 +62,7 @@ export type JobMaxAggregateOutputType = {
   isActive: boolean | null
   notifyOnApplication: boolean | null
   applicationDeadline: Date | null
+  duplicatePolicy: $Enums.DuplicatePolicy | null
   createdAt: Date | null
   updatedAt: Date | null
   createdById: string | null
@@ -77,6 +79,7 @@ export type JobCountAggregateOutputType = {
   isActive: number
   notifyOnApplication: number
   applicationDeadline: number
+  duplicatePolicy: number
   createdAt: number
   updatedAt: number
   createdById: number
@@ -103,6 +106,7 @@ export type JobMinAggregateInputType = {
   isActive?: true
   notifyOnApplication?: true
   applicationDeadline?: true
+  duplicatePolicy?: true
   createdAt?: true
   updatedAt?: true
   createdById?: true
@@ -119,6 +123,7 @@ export type JobMaxAggregateInputType = {
   isActive?: true
   notifyOnApplication?: true
   applicationDeadline?: true
+  duplicatePolicy?: true
   createdAt?: true
   updatedAt?: true
   createdById?: true
@@ -135,6 +140,7 @@ export type JobCountAggregateInputType = {
   isActive?: true
   notifyOnApplication?: true
   applicationDeadline?: true
+  duplicatePolicy?: true
   createdAt?: true
   updatedAt?: true
   createdById?: true
@@ -238,6 +244,7 @@ export type JobGroupByOutputType = {
   isActive: boolean
   notifyOnApplication: boolean
   applicationDeadline: Date | null
+  duplicatePolicy: $Enums.DuplicatePolicy
   createdAt: Date
   updatedAt: Date
   createdById: string | null
@@ -277,6 +284,7 @@ export type JobWhereInput = {
   isActive?: Prisma.BoolFilter<"Job"> | boolean
   notifyOnApplication?: Prisma.BoolFilter<"Job"> | boolean
   applicationDeadline?: Prisma.DateTimeNullableFilter<"Job"> | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFilter<"Job"> | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   createdById?: Prisma.StringNullableFilter<"Job"> | string | null
@@ -301,6 +309,7 @@ export type JobOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   notifyOnApplication?: Prisma.SortOrder
   applicationDeadline?: Prisma.SortOrderInput | Prisma.SortOrder
+  duplicatePolicy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -328,6 +337,7 @@ export type JobWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"Job"> | boolean
   notifyOnApplication?: Prisma.BoolFilter<"Job"> | boolean
   applicationDeadline?: Prisma.DateTimeNullableFilter<"Job"> | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFilter<"Job"> | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   createdById?: Prisma.StringNullableFilter<"Job"> | string | null
@@ -352,6 +362,7 @@ export type JobOrderByWithAggregationInput = {
   isActive?: Prisma.SortOrder
   notifyOnApplication?: Prisma.SortOrder
   applicationDeadline?: Prisma.SortOrderInput | Prisma.SortOrder
+  duplicatePolicy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -376,6 +387,7 @@ export type JobScalarWhereWithAggregatesInput = {
   isActive?: Prisma.BoolWithAggregatesFilter<"Job"> | boolean
   notifyOnApplication?: Prisma.BoolWithAggregatesFilter<"Job"> | boolean
   applicationDeadline?: Prisma.DateTimeNullableWithAggregatesFilter<"Job"> | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyWithAggregatesFilter<"Job"> | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Job"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Job"> | Date | string
   createdById?: Prisma.StringNullableWithAggregatesFilter<"Job"> | string | null
@@ -392,6 +404,7 @@ export type JobCreateInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   candidates?: Prisma.CandidateCreateNestedManyWithoutJobInput
@@ -415,6 +428,7 @@ export type JobUncheckedCreateInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   createdById?: string | null
@@ -438,6 +452,7 @@ export type JobUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   candidates?: Prisma.CandidateUpdateManyWithoutJobNestedInput
@@ -461,6 +476,7 @@ export type JobUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -484,6 +500,7 @@ export type JobCreateManyInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   createdById?: string | null
@@ -500,6 +517,7 @@ export type JobUpdateManyMutationInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -515,6 +533,7 @@ export type JobUncheckedUpdateManyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -531,6 +550,7 @@ export type JobCountOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   notifyOnApplication?: Prisma.SortOrder
   applicationDeadline?: Prisma.SortOrder
+  duplicatePolicy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
@@ -551,6 +571,7 @@ export type JobMaxOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   notifyOnApplication?: Prisma.SortOrder
   applicationDeadline?: Prisma.SortOrder
+  duplicatePolicy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
@@ -567,6 +588,7 @@ export type JobMinOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   notifyOnApplication?: Prisma.SortOrder
   applicationDeadline?: Prisma.SortOrder
+  duplicatePolicy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
@@ -618,6 +640,10 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
+}
+
+export type EnumDuplicatePolicyFieldUpdateOperationsInput = {
+  set?: $Enums.DuplicatePolicy
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -777,6 +803,7 @@ export type JobCreateWithoutScreeningQuestionsInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   candidates?: Prisma.CandidateCreateNestedManyWithoutJobInput
@@ -799,6 +826,7 @@ export type JobUncheckedCreateWithoutScreeningQuestionsInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   createdById?: string | null
@@ -837,6 +865,7 @@ export type JobUpdateWithoutScreeningQuestionsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   candidates?: Prisma.CandidateUpdateManyWithoutJobNestedInput
@@ -859,6 +888,7 @@ export type JobUncheckedUpdateWithoutScreeningQuestionsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -881,6 +911,7 @@ export type JobCreateWithoutScreeningRulesInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   candidates?: Prisma.CandidateCreateNestedManyWithoutJobInput
@@ -903,6 +934,7 @@ export type JobUncheckedCreateWithoutScreeningRulesInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   createdById?: string | null
@@ -941,6 +973,7 @@ export type JobUpdateWithoutScreeningRulesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   candidates?: Prisma.CandidateUpdateManyWithoutJobNestedInput
@@ -963,6 +996,7 @@ export type JobUncheckedUpdateWithoutScreeningRulesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -985,6 +1019,7 @@ export type JobCreateWithoutRubricCriteriaInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   candidates?: Prisma.CandidateCreateNestedManyWithoutJobInput
@@ -1007,6 +1042,7 @@ export type JobUncheckedCreateWithoutRubricCriteriaInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   createdById?: string | null
@@ -1045,6 +1081,7 @@ export type JobUpdateWithoutRubricCriteriaInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   candidates?: Prisma.CandidateUpdateManyWithoutJobNestedInput
@@ -1067,6 +1104,7 @@ export type JobUncheckedUpdateWithoutRubricCriteriaInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1089,6 +1127,7 @@ export type JobCreateWithoutViewsInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   candidates?: Prisma.CandidateCreateNestedManyWithoutJobInput
@@ -1111,6 +1150,7 @@ export type JobUncheckedCreateWithoutViewsInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   createdById?: string | null
@@ -1149,6 +1189,7 @@ export type JobUpdateWithoutViewsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   candidates?: Prisma.CandidateUpdateManyWithoutJobNestedInput
@@ -1171,6 +1212,7 @@ export type JobUncheckedUpdateWithoutViewsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1193,6 +1235,7 @@ export type JobCreateWithoutApplicationFieldsInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   candidates?: Prisma.CandidateCreateNestedManyWithoutJobInput
@@ -1215,6 +1258,7 @@ export type JobUncheckedCreateWithoutApplicationFieldsInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   createdById?: string | null
@@ -1253,6 +1297,7 @@ export type JobUpdateWithoutApplicationFieldsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   candidates?: Prisma.CandidateUpdateManyWithoutJobNestedInput
@@ -1275,6 +1320,7 @@ export type JobUncheckedUpdateWithoutApplicationFieldsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1297,6 +1343,7 @@ export type JobCreateWithoutApplicationRulesInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   candidates?: Prisma.CandidateCreateNestedManyWithoutJobInput
@@ -1319,6 +1366,7 @@ export type JobUncheckedCreateWithoutApplicationRulesInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   createdById?: string | null
@@ -1357,6 +1405,7 @@ export type JobUpdateWithoutApplicationRulesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   candidates?: Prisma.CandidateUpdateManyWithoutJobNestedInput
@@ -1379,6 +1428,7 @@ export type JobUncheckedUpdateWithoutApplicationRulesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1401,6 +1451,7 @@ export type JobCreateWithoutCandidatesInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   views?: Prisma.JobViewCreateNestedManyWithoutJobInput
@@ -1423,6 +1474,7 @@ export type JobUncheckedCreateWithoutCandidatesInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   createdById?: string | null
@@ -1461,6 +1513,7 @@ export type JobUpdateWithoutCandidatesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   views?: Prisma.JobViewUpdateManyWithoutJobNestedInput
@@ -1483,6 +1536,7 @@ export type JobUncheckedUpdateWithoutCandidatesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1505,6 +1559,7 @@ export type JobCreateWithoutCreatedByInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   candidates?: Prisma.CandidateCreateNestedManyWithoutJobInput
@@ -1527,6 +1582,7 @@ export type JobUncheckedCreateWithoutCreatedByInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
   candidates?: Prisma.CandidateUncheckedCreateNestedManyWithoutJobInput
@@ -1578,6 +1634,7 @@ export type JobScalarWhereInput = {
   isActive?: Prisma.BoolFilter<"Job"> | boolean
   notifyOnApplication?: Prisma.BoolFilter<"Job"> | boolean
   applicationDeadline?: Prisma.DateTimeNullableFilter<"Job"> | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFilter<"Job"> | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   createdById?: Prisma.StringNullableFilter<"Job"> | string | null
@@ -1594,6 +1651,7 @@ export type JobCreateManyCreatedByInput = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: Date | string | null
+  duplicatePolicy?: $Enums.DuplicatePolicy
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1609,6 +1667,7 @@ export type JobUpdateWithoutCreatedByInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   candidates?: Prisma.CandidateUpdateManyWithoutJobNestedInput
@@ -1631,6 +1690,7 @@ export type JobUncheckedUpdateWithoutCreatedByInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   candidates?: Prisma.CandidateUncheckedUpdateManyWithoutJobNestedInput
@@ -1653,6 +1713,7 @@ export type JobUncheckedUpdateManyWithoutCreatedByInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyOnApplication?: Prisma.BoolFieldUpdateOperationsInput | boolean
   applicationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  duplicatePolicy?: Prisma.EnumDuplicatePolicyFieldUpdateOperationsInput | $Enums.DuplicatePolicy
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1753,6 +1814,7 @@ export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: boolean
+  duplicatePolicy?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   createdById?: boolean
@@ -1778,6 +1840,7 @@ export type JobSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: boolean
+  duplicatePolicy?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   createdById?: boolean
@@ -1795,6 +1858,7 @@ export type JobSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: boolean
+  duplicatePolicy?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   createdById?: boolean
@@ -1812,12 +1876,13 @@ export type JobSelectScalar = {
   isActive?: boolean
   notifyOnApplication?: boolean
   applicationDeadline?: boolean
+  duplicatePolicy?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   createdById?: boolean
 }
 
-export type JobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "description" | "location" | "customPrompt" | "threshold" | "isActive" | "notifyOnApplication" | "applicationDeadline" | "createdAt" | "updatedAt" | "createdById", ExtArgs["result"]["job"]>
+export type JobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "description" | "location" | "customPrompt" | "threshold" | "isActive" | "notifyOnApplication" | "applicationDeadline" | "duplicatePolicy" | "createdAt" | "updatedAt" | "createdById", ExtArgs["result"]["job"]>
 export type JobInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   candidates?: boolean | Prisma.Job$candidatesArgs<ExtArgs>
   views?: boolean | Prisma.Job$viewsArgs<ExtArgs>
@@ -1859,6 +1924,10 @@ export type $JobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     isActive: boolean
     notifyOnApplication: boolean
     applicationDeadline: Date | null
+    /**
+     * What happens when the same e-mail address applies twice to this job.
+     */
+    duplicatePolicy: $Enums.DuplicatePolicy
     createdAt: Date
     updatedAt: Date
     createdById: string | null
@@ -2303,6 +2372,7 @@ export interface JobFieldRefs {
   readonly isActive: Prisma.FieldRef<"Job", 'Boolean'>
   readonly notifyOnApplication: Prisma.FieldRef<"Job", 'Boolean'>
   readonly applicationDeadline: Prisma.FieldRef<"Job", 'DateTime'>
+  readonly duplicatePolicy: Prisma.FieldRef<"Job", 'DuplicatePolicy'>
   readonly createdAt: Prisma.FieldRef<"Job", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Job", 'DateTime'>
   readonly createdById: Prisma.FieldRef<"Job", 'String'>

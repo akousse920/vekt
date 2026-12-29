@@ -24,10 +24,11 @@ const EMAIL_TYPES = [
   { key: "SHORTLISTED", label: "Candidature transmise", description: "Envoyé lorsqu’un dossier est transmis au recruteur." },
   { key: "REJECTED", label: "Candidature refusée", description: "Envoyé après une décision de refus." },
   { key: "ACCEPTED", label: "Candidature acceptée", description: "Envoyé après une décision d’acceptation." },
+  { key: "INTERVIEW", label: "Convocation à un entretien", description: "Envoyé dès que le recruteur fixe ou modifie la date d’entretien." },
   { key: "DATA_RETENTION_WARNING", label: "Fin de conservation des données", description: "Envoyé avant la suppression prévue des données du candidat." },
 ] as const;
 
-const TEMPLATE_VARS = "{{candidateName}}, {{jobTitle}}, {{companyName}}, {{statusPageUrl}}, {{retentionDate}}";
+const TEMPLATE_VARS = "{{candidateName}}, {{jobTitle}}, {{companyName}}, {{statusPageUrl}}, {{retentionDate}}, {{rejectionReasons}} (refus), {{interviewDate}}, {{interviewLocation}}, {{interviewDetails}} (entretien)";
 
 const SAMPLE_VARS: Record<string, string> = {
   candidateName: "Jane Smith",
@@ -35,6 +36,10 @@ const SAMPLE_VARS: Record<string, string> = {
   companyName: "Acme Corp",
   statusPageUrl: "https://example.com/status/preview",
   retentionDate: "1 January 2027",
+  rejectionReasons: '<ul><li>Critère non rempli : la réponse à « Années d’expérience » est d’au moins 2.</li></ul>',
+  interviewDate: "lundi 12 janvier 2027 à 10 h 00",
+  interviewLocation: "Siège, Porto-Novo",
+  interviewDetails: "Apportez une copie de vos diplômes.",
 };
 
 function interpolatePreview(template: string): string {

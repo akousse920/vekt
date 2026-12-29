@@ -85,6 +85,11 @@ export type CandidateFlag = Prisma.CandidateFlagModel
  */
 export type Candidate = Prisma.CandidateModel
 /**
+ * Model Interview
+ * Interview the recruiter scheduled; the candidate is told by e-mail.
+ */
+export type Interview = Prisma.InterviewModel
+/**
  * Model DecisionReason
  * 
  */

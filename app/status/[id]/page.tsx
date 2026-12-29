@@ -10,6 +10,8 @@ import {
     SparkleIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { notFound } from "next/navigation";
+import { canCompleteDossier, candidateRejectionReasons, DUPLICATE_STAGE, formatBeninDate, formatBeninDateTime, isPast } from "@/lib/candidate-dossier";
+import DossierUpdateForm from "./DossierUpdateForm";
 
 export default async function StatusPage({
   params,
@@ -28,11 +30,16 @@ export default async function StatusPage({
       name: true,
       status: true,
       appliedAt: true,
-      job: { select: { title: true } },
+      job: { select: { title: true, isActive: true, applicationDeadline: true, applicationFields: { where: { type: { in: ["FILE", "FILES"] } }, orderBy: { order: "asc" }, select: { id: true, label: true, type: true, maxFiles: true } } } },
+      interview: { select: { scheduledAt: true, location: true, details: true } },
+      decisionReasons: { where: { stage: DUPLICATE_STAGE }, select: { id: true } },
     },
   });
 
   if (!candidate) return notFound();
+  const reasons = await candidateRejectionReasons(candidate.id);
+  const canComplete = canCompleteDossier({ status: candidate.status, job: candidate.job, rejectedAsDuplicate: candidate.decisionReasons.length > 0 });
+  const interview = candidate.interview && candidate.status === "SHORTLISTED" ? candidate.interview : null;
 
   const statusConfig = {
     APPLIED: {
@@ -47,7 +54,12 @@ export default async function StatusPage({
       icon: <HourglassMediumIcon className="size-8 text-blue-500" weight="fill" />,
       variant: "outline" as const,
     },
-    SHORTLISTED: {
+    SHORTLISTED: interview ? {
+      label: "Convoqué(e) à un entretien",
+      description: "Le recruteur souhaite vous rencontrer. Retrouvez ci-dessous la date et le lieu de l’entretien.",
+      icon: <SparkleIcon className="size-8 text-primary" weight="fill" />,
+      variant: "default" as const,
+    } : {
       label: "Transmise au recruteur",
       description: "Votre dossier a été transmis au recruteur pour examen. Aucune décision finale n’a encore été prise.",
       icon: <SparkleIcon className="size-8 text-primary" weight="fill" />,
@@ -119,6 +131,30 @@ export default async function StatusPage({
                 </Badge>
               </div>
             </div>
+
+            {interview && (
+              <div className="rounded-xl border border-blue-200 bg-blue-50 p-5">
+                <h2 className="font-semibold text-blue-950">Entretien {isPast(interview.scheduledAt) ? "passé" : "prévu"}</h2>
+                <p className="mt-2 text-sm text-blue-950"><strong>Date :</strong> {formatBeninDateTime(interview.scheduledAt)}</p>
+                <p className="mt-1 text-sm text-blue-950"><strong>Lieu :</strong> {interview.location}</p>
+                {interview.details && <p className="mt-2 whitespace-pre-wrap text-sm text-blue-900/80">{interview.details}</p>}
+              </div>
+            )}
+
+            {reasons.length > 0 && (
+              <div className="rounded-xl border border-[#d8e0e8] bg-[#f7f8fa] p-5">
+                <h2 className="font-semibold">Motif{reasons.length > 1 ? "s" : ""} du refus</h2>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">{reasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>
+              </div>
+            )}
+
+            {canComplete && (
+              <DossierUpdateForm
+                token={token}
+                deadline={candidate.job?.applicationDeadline ? formatBeninDate(candidate.job.applicationDeadline) : null}
+                fields={(candidate.job?.applicationFields ?? []).map((field) => ({ id: field.id, label: field.label, multiple: field.type === "FILES", max: field.type === "FILES" ? field.maxFiles ?? 5 : 1 }))}
+              />
+            )}
 
             {/* EU AI Act Art. 50 — the candidate must be able to see that an AI
                 system is involved, and how to reach a human, at any point. */}

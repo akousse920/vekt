@@ -71,6 +71,13 @@ export type DateTimeNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
 }
 
+export type EnumDuplicatePolicyFilter<$PrismaModel = never> = {
+  equals?: $Enums.DuplicatePolicy | Prisma.EnumDuplicatePolicyFieldRefInput<$PrismaModel>
+  in?: $Enums.DuplicatePolicy[] | Prisma.ListEnumDuplicatePolicyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DuplicatePolicy[] | Prisma.ListEnumDuplicatePolicyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDuplicatePolicyFilter<$PrismaModel> | $Enums.DuplicatePolicy
+}
+
 export type DateTimeFilter<$PrismaModel = never> = {
   equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
   in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel>
@@ -159,6 +166,16 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type EnumDuplicatePolicyWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DuplicatePolicy | Prisma.EnumDuplicatePolicyFieldRefInput<$PrismaModel>
+  in?: $Enums.DuplicatePolicy[] | Prisma.ListEnumDuplicatePolicyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DuplicatePolicy[] | Prisma.ListEnumDuplicatePolicyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDuplicatePolicyWithAggregatesFilter<$PrismaModel> | $Enums.DuplicatePolicy
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDuplicatePolicyFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDuplicatePolicyFilter<$PrismaModel>
 }
 
 export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -376,6 +393,13 @@ export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
 }
 
+export type NestedEnumDuplicatePolicyFilter<$PrismaModel = never> = {
+  equals?: $Enums.DuplicatePolicy | Prisma.EnumDuplicatePolicyFieldRefInput<$PrismaModel>
+  in?: $Enums.DuplicatePolicy[] | Prisma.ListEnumDuplicatePolicyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DuplicatePolicy[] | Prisma.ListEnumDuplicatePolicyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDuplicatePolicyFilter<$PrismaModel> | $Enums.DuplicatePolicy
+}
+
 export type NestedDateTimeFilter<$PrismaModel = never> = {
   equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
   in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel>
@@ -479,6 +503,16 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumDuplicatePolicyWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DuplicatePolicy | Prisma.EnumDuplicatePolicyFieldRefInput<$PrismaModel>
+  in?: $Enums.DuplicatePolicy[] | Prisma.ListEnumDuplicatePolicyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DuplicatePolicy[] | Prisma.ListEnumDuplicatePolicyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDuplicatePolicyWithAggregatesFilter<$PrismaModel> | $Enums.DuplicatePolicy
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDuplicatePolicyFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDuplicatePolicyFilter<$PrismaModel>
 }
 
 export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {

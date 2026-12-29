@@ -1,6 +1,7 @@
 import type { ReactNode, SelectHTMLAttributes } from "react";
 import type { ApplicationFieldConfig, ApplicationRuleConfig } from "@/lib/application-fields";
 import { isSensitiveScreeningQuestion } from "@/lib/screening-policy";
+import { describeRule, displayValue } from "@/lib/rule-description";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogTitle } from "@/components/ui/dialog";
 
@@ -54,35 +55,7 @@ export function newKey(prefix: string) {
   return prefix + "_" + crypto.randomUUID().replaceAll("-", "");
 }
 
-export function displayValue(field: Field, value: string | number) {
-  if (field.type === "YES_NO") return value === "true" ? "Oui" : "Non";
-  return String(value);
-}
-
-function describeCondition(condition: Condition, fields: Field[]) {
-  const field = fields.find(f => f.key === condition.fieldKey);
-  if (!field) return "question à choisir";
-  const values = (Array.isArray(condition.value) ? condition.value : condition.value === undefined ? [] : [condition.value])
-    .map(v => typeof v === "number" && !Number.isFinite(v) ? "…" : displayValue(field, v));
-  const list = values.join(", ") || "…";
-  const answer = `la réponse à « ${field.label} »`;
-  switch (condition.operator) {
-    case "PRESENT": return `${answer} est renseignée`;
-    case "EQUALS": return `${answer} est ${list}`;
-    case "NOT_EQUALS": return `${answer} n’est pas ${list}`;
-    case "GTE": return `${answer} est d’au moins ${list}`;
-    case "LTE": return `${answer} est d’au plus ${list}`;
-    case "BETWEEN": return `${answer} est comprise entre ${values[0] ?? "…"} et ${values[1] ?? "…"}`;
-    case "IN": return `${answer} est l’un de ces choix : ${list}`;
-    case "CONTAINS_ANY": return `${answer} inclut au moins un de ces choix : ${list}`;
-    case "CONTAINS_ALL": return `${answer} inclut tous ces choix : ${list}`;
-    case "CONTAINS_NONE": return `${answer} n’inclut aucun de ces choix : ${list}`;
-  }
-}
-
-export function describeRule(rule: Rule, fields: Field[]) {
-  return rule.conditions.map(c => describeCondition(c, fields)).join(rule.mode === "ALL" ? " et " : " ou ");
-}
+export { describeRule, displayValue };
 
 export function RuleSummary({ rule, fields }: { rule: Rule; fields: Field[] }) {
   return <span className="break-words">

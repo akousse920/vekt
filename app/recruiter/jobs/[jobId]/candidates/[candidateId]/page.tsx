@@ -7,6 +7,14 @@ import { applicationFilePaths } from "@/lib/application-file-paths";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import ReviewButton from "../../../../ReviewButton";
+import InterviewButton from "../../../../InterviewButton";
+import { formatBeninDateTime, isPast } from "@/lib/candidate-dossier";
+
+/** Benin is UTC+1 all year: shift once to read the local date and time. */
+function beninInputs(date: Date) {
+  const local = new Date(date.getTime() + 60 * 60 * 1000).toISOString();
+  return { date: local.slice(0, 10), time: local.slice(11, 16) };
+}
 
 const statusLabels: Record<string, string> = {
   APPLIED: "Reçue",
@@ -32,6 +40,7 @@ export default async function CandidateDetailPage({ params }: { params: Promise<
       applicationAnswers: { orderBy: { field: { order: "asc" } }, select: { id: true, value: true, field: { select: { label: true, type: true } } } },
       flags: { orderBy: { createdAt: "asc" }, select: { id: true, detail: true } },
       decisionReasons: { orderBy: { createdAt: "asc" }, select: { id: true, detail: true } },
+      interview: { select: { scheduledAt: true, location: true, details: true } },
     },
   });
   if (!candidate) notFound();
@@ -57,11 +66,24 @@ export default async function CandidateDetailPage({ params }: { params: Promise<
         </div>
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="outline" className="rounded-xl"><a href={candidate.resumePath} target="_blank" rel="noopener noreferrer">Voir le CV ↗</a></Button>
+          <InterviewButton
+            candidateId={candidate.id}
+            disabled={candidate.status === "APPLIED" || candidate.status === "ANALYZING"}
+            initial={candidate.interview ? { ...beninInputs(candidate.interview.scheduledAt), location: candidate.interview.location, details: candidate.interview.details ?? "" } : null}
+          />
           <ReviewButton candidateId={candidate.id} currentStatus={candidate.status} />
         </div>
       </div>
 
       <div className="mt-6 grid gap-6">
+        {candidate.interview && (
+          <section className="rounded-2xl border border-blue-200 bg-blue-50 p-5 sm:p-7">
+            <h2 className="text-lg font-bold text-blue-950">Entretien {isPast(candidate.interview.scheduledAt) ? "passé" : "prévu"}</h2>
+            <p className="mt-2 text-sm text-blue-950">{formatBeninDateTime(candidate.interview.scheduledAt)} · {candidate.interview.location}</p>
+            {candidate.interview.details && <p className="mt-2 whitespace-pre-wrap text-sm text-blue-900/80">{candidate.interview.details}</p>}
+            <p className="mt-3 text-xs text-blue-900/70">Après l’entretien, utilisez « Décider » : « Accepter » envoie aussitôt le mail de félicitations, « Refuser » envoie le mail de refus après le délai prévu.</p>
+          </section>
+        )}
         {candidate.flags.length > 0 && (
           <section className="rounded-2xl border border-amber-300 bg-amber-50 p-5 sm:p-7">
             <h2 className="text-lg font-bold text-amber-950">Points à vérifier</h2>

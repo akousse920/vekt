@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth";
 import { parseApplicationFields } from "@/lib/application-fields";
 import { isApplicationClosed } from "@/lib/application-deadline";
 import { evaluateApplicationRules } from "@/lib/application-rules";
+import { findPreviousApplications, rejectDuplicateApplications } from "@/lib/duplicates";
 import { recruiterVisibleCandidateWhere } from "@/lib/candidate-access";
 import { PRIVACY_POLICY_VERSION } from "@/lib/brand";
 import { inngest } from "@/lib/inngest";
@@ -59,10 +60,11 @@ export async function POST(req: NextRequest) {
     // Load the exact form definition for this job before writing any files.
     let applicationFields: Awaited<ReturnType<typeof prisma.applicationField.findMany>> = [];
     let applicationRules: Awaited<ReturnType<typeof prisma.applicationRule.findMany>> = [];
+    let duplicateOf: string[] = [];
     if (jobId) {
       const job = await prisma.job.findUnique({
         where: { id: jobId, isActive: true },
-        select: { id: true, applicationDeadline: true, applicationFields: { orderBy: { order: "asc" } }, applicationRules: { orderBy: { order: "asc" } } },
+        select: { id: true, applicationDeadline: true, duplicatePolicy: true, applicationFields: { orderBy: { order: "asc" } }, applicationRules: { orderBy: { order: "asc" } } },
       });
       if (!job) {
         return NextResponse.json(
@@ -74,6 +76,16 @@ export async function POST(req: NextRequest) {
       if (formData.get("criteriaDeclared") !== "true") return NextResponse.json({ error: "Veuillez confirmer avoir lu les critères de l’offre." }, { status: 400 });
       applicationFields = job.applicationFields;
       applicationRules = job.applicationRules;
+      if (job.duplicatePolicy !== "ALLOW") {
+        const previous = await findPreviousApplications(job.id, validation.data.email);
+        if (previous.length && job.duplicatePolicy === "BLOCK") {
+          return NextResponse.json(
+            { error: "Vous avez déjà postulé à cette offre avec cette adresse e-mail. Les candidatures multiples ne sont pas acceptées : pour ajouter ou remplacer un document, utilisez le lien de suivi reçu par e-mail." },
+            { status: 409 },
+          );
+        }
+        duplicateOf = previous.map((candidate) => candidate.id);
+      }
     }
 
     const requestIp = getRequestIp(req.headers);
@@ -274,6 +286,15 @@ export async function POST(req: NextRequest) {
     }
 
     logger.info({ candidateId: candidate.id }, "API: candidate created");
+
+    if (duplicateOf.length) {
+      // The job makes duplicates eliminatory: every application of this person is refused.
+      await rejectDuplicateApplications([...duplicateOf, candidate.id]);
+      return NextResponse.json(
+        { id: candidate.id, name: candidate.name, email: candidate.email, status: "REJECTED", statusPath: `/status/${createStatusToken(candidate.id)}` },
+        { status: 201 },
+      );
+    }
 
     void triggerCandidateEvaluation(candidate.id).catch((err) =>
       logger.error({ candidateId: candidate.id, err }, "API: pipeline error"),
