@@ -60,13 +60,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
   return (
     <main className="min-h-[80vh] bg-white">
       {/* Full-width banner: photo darkened on the left, text in white. */}
-      <section className="relative isolate overflow-hidden bg-[#0b2d5c] text-white">
+      <section className="relative isolate -mt-16 overflow-hidden bg-[#0b2d5c] pt-16 text-white">
         {hasPhoto ? (
           <Image src={HERO_PHOTO} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[center_22%]" />
         ) : (
           <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_80%_20%,#2f74c9_0%,transparent_45%),radial-gradient(circle_at_70%_90%,#1d5aa8_0%,transparent_40%)]" />
         )}
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b2d5c] via-[#0b2d5c]/85 to-[#0b2d5c]/20" />
+        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-[#0b2d5c]/70 to-transparent" />
         <div className="mx-auto flex min-h-[460px] max-w-6xl flex-col justify-center px-5 py-16 sm:min-h-[540px] sm:px-8">
           <p className="text-sm font-semibold text-[#ffc276]">Recrutement · {companyName}</p>
           <h1 className="mt-4 max-w-2xl text-4xl font-bold leading-[1.1] tracking-tight sm:text-6xl">

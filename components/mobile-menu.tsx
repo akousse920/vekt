@@ -45,7 +45,7 @@ export default function MobileMenu({ email, role }: Props) {
         aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
+        className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground group-data-[overlay=true]:text-white group-data-[overlay=true]:hover:bg-white/10"
       >
         {open ? <XIcon className="size-5" /> : <ListIcon className="size-5" />}
       </Button>

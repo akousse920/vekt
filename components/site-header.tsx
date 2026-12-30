@@ -1,4 +1,5 @@
 import SignOutButton from "@/app/recruiter/SignOutButton";
+import HeaderShell from "@/components/header-shell";
 import MobileMenu from "@/components/mobile-menu";
 import { Button } from "@/components/ui/button";
 import { auth } from "@/lib/auth";
@@ -17,7 +18,7 @@ export default async function SiteHeader({ companyName, backHref, backLabel }: P
   const role = (session?.user as { role?: string } | undefined)?.role;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#d9e5f2] bg-white/95 backdrop-blur-md">
+    <HeaderShell>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
 
         {/* Left: back link + logo + nav */}
@@ -30,9 +31,9 @@ export default async function SiteHeader({ companyName, backHref, backLabel }: P
 
           <Link
             href="/"
-            className="flex items-center rounded-md gap-2 py-1 text-base font-bold text-[#205398] hover:text-primary transition-colors shrink-0"
+            className="flex items-center rounded-md gap-2 py-1 text-base font-bold text-[#205398] hover:text-primary transition-colors shrink-0 group-data-[overlay=true]:text-white group-data-[overlay=true]:hover:text-white/85"
           >
-            <div aria-hidden="true" className="flex size-9 items-center justify-center rounded-xl bg-primary text-xs font-bold tracking-wide text-white">
+            <div aria-hidden="true" className="flex size-9 items-center justify-center rounded-xl bg-primary text-xs font-bold tracking-wide text-white group-data-[overlay=true]:bg-white/15 group-data-[overlay=true]:ring-1 group-data-[overlay=true]:ring-white/30">
               {getCompanyInitials(companyName)}
             </div>
             <span className="max-w-36 truncate tracking-tight sm:max-w-72 lg:max-w-none">{companyName}</span>
@@ -42,7 +43,7 @@ export default async function SiteHeader({ companyName, backHref, backLabel }: P
             <>
               <span className="mx-1 hidden sm:block text-border select-none">|</span>
               <Link href="/recruiter">
-                <Button size="sm" variant="ghost" className="hidden sm:flex text-muted-foreground hover:text-foreground h-8 px-3 text-xs font-medium">
+                <Button size="sm" variant="ghost" className="hidden sm:flex text-muted-foreground hover:text-foreground group-data-[overlay=true]:text-white/80 group-data-[overlay=true]:hover:bg-white/10 group-data-[overlay=true]:hover:text-white h-8 px-3 text-xs font-medium">
                   Offres et candidatures
                 </Button>
               </Link>
@@ -50,7 +51,7 @@ export default async function SiteHeader({ companyName, backHref, backLabel }: P
           )}
           {role === "ADMIN" && (
             <Link href="/admin">
-              <Button size="sm" variant="ghost" className="hidden sm:flex text-muted-foreground hover:text-foreground h-8 px-3 text-xs font-medium">
+              <Button size="sm" variant="ghost" className="hidden sm:flex text-muted-foreground hover:text-foreground group-data-[overlay=true]:text-white/80 group-data-[overlay=true]:hover:bg-white/10 group-data-[overlay=true]:hover:text-white h-8 px-3 text-xs font-medium">
                 Administration
               </Button>
             </Link>
@@ -70,7 +71,7 @@ export default async function SiteHeader({ companyName, backHref, backLabel }: P
           </div>
         ) : (
           <nav className="flex items-center gap-1 shrink-0">
-            <Button asChild size="sm" className="hidden sm:flex h-8 text-xs font-medium rounded-full px-4">
+            <Button asChild size="sm" className="hidden sm:flex h-8 text-xs font-medium rounded-full px-4 group-data-[overlay=true]:bg-white group-data-[overlay=true]:text-[#0b2d5c] group-data-[overlay=true]:hover:bg-white/90">
               <Link href="/login">Espace recruteur</Link>
             </Button>
             <MobileMenu email={email} role={role} />
@@ -78,6 +79,6 @@ export default async function SiteHeader({ companyName, backHref, backLabel }: P
         )}
 
       </div>
-    </header>
+    </HeaderShell>
   );
 }
