@@ -21,6 +21,7 @@ import {
     SpinnerGapIcon,
     WarningCircleIcon,
 } from "@phosphor-icons/react";
+import Image from "next/image";
 import Link from "next/link";
 import { AiDisclosure } from "@/components/ai-disclosure";
 import type { PublicApplicationField } from "@/lib/application-fields";
@@ -261,8 +262,10 @@ export default function ApplyForm({ job, supportEmail, aiEnabled, closed = false
     <div className="flex min-h-[82vh] flex-col bg-background">
       <main className="flex-1">
         {job && (
-          <div className="brand-hero text-white">
-            <div className="mx-auto max-w-[1480px] px-5 py-8 sm:px-8 sm:py-10 lg:px-10">
+          <div className="brand-hero relative isolate -mt-16 overflow-hidden pt-16 text-white">
+            <Image src="/job-hero.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[center_18%]" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b2d5c] via-[#0b2d5c]/85 to-[#0b2d5c]/30" />
+            <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
               <Link href="/" className="text-sm text-white/80 hover:text-white">← Toutes les offres</Link>
               <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-[#ffd196]">Postuler à l’offre</p>
               <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{job.title}</h1>
@@ -274,7 +277,7 @@ export default function ApplyForm({ job, supportEmail, aiEnabled, closed = false
         <div
           className={
             job
-              ? "mx-auto grid max-w-[1480px] grid-cols-1 items-start gap-5 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8 lg:px-10 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] xl:gap-10"
+              ? "mx-auto grid max-w-6xl grid-cols-1 items-start gap-5 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-8"
               : "mx-auto flex max-w-2xl flex-col px-5 py-10"
           }
         >
@@ -288,7 +291,7 @@ export default function ApplyForm({ job, supportEmail, aiEnabled, closed = false
                 <div className="prose prose-sm mt-5 max-w-none border-t pt-5 text-foreground" dangerouslySetInnerHTML={{ __html: job.description }} />
               </details>
               <RecruitmentSteps duplicatePolicy={job.duplicatePolicy} className="lg:hidden" />
-              <aside aria-label="Description du poste" className="sticky top-6 hidden min-w-0 max-h-[calc(100vh-3rem)] overflow-y-auto rounded-2xl border border-[#d8e0e8] bg-white p-6 shadow-sm lg:block">
+              <aside aria-label="Description du poste" className="sticky top-22 hidden min-w-0 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-[#d8e0e8] bg-white p-6 shadow-sm lg:block">
                 <h2 className="flex items-center gap-2 text-xl font-bold"><BriefcaseIcon className="size-5 text-primary" /> Le poste</h2>
                 <div className="prose prose-sm mt-5 max-w-none border-t pt-5 text-foreground" dangerouslySetInnerHTML={{ __html: job.description }} />
                 <RecruitmentSteps duplicatePolicy={job.duplicatePolicy} className="mt-6 border-0 p-0 shadow-none sm:p-0" />

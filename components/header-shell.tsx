@@ -4,22 +4,24 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 /**
- * Sticky header frame. On the home page it lies transparent over the photo
- * banner, then turns white once the visitor scrolls past the top.
+ * Sticky header frame. On the home and job pages it lies transparent over the
+ * dark banner, then turns white once the visitor scrolls past the top.
  */
 export default function HeaderShell({ children }: { children: React.ReactNode }) {
-  const isHome = usePathname() === "/";
+  const pathname = usePathname();
+  // Pages that open on a dark banner: the header lies over it until the visitor scrolls.
+  const onBanner = pathname === "/" || pathname.startsWith("/jobs/");
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    if (!isHome) return;
+    if (!onBanner) return;
     const update = () => setScrolled(window.scrollY > 24);
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, [isHome]);
+  }, [onBanner]);
 
-  const overlay = isHome && !scrolled;
+  const overlay = onBanner && !scrolled;
   return (
     <header
       data-overlay={overlay}

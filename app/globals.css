@@ -84,7 +84,10 @@
 }
 
 .brand-hero {
-  background: linear-gradient(125deg, #4088d7 0%, #2969bc 55%, #244e9e 100%);
+  background:
+    radial-gradient(circle at 85% 0%, rgb(47 116 201 / 55%) 0%, transparent 45%),
+    radial-gradient(circle at 60% 120%, rgb(29 90 168 / 45%) 0%, transparent 40%),
+    #0b2d5c;
 }
 
 .brand-cta {

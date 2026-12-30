@@ -93,8 +93,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
           {[
             [String(count), count === 1 ? "offre ouverte" : "offres ouvertes"],
             ["En ligne", "candidature en quelques minutes"],
-            ["Motivée", "réponse à chaque refus"],
-            ["Par e-mail", "convocation à l’entretien"],
+            ["Gratuit", "aucun frais de candidature"],
+            ["Suivi", "votre dossier consultable à tout moment"],
           ].map(([value, label]) => (
             <div key={label} className="bg-[#0b2d5c] px-5 py-6 sm:px-8">
               <dt className="sr-only">{label}</dt>
