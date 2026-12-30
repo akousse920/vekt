@@ -24,12 +24,10 @@ export function AiDisclosure({ compact = false, aiEnabled = true }: { compact?: 
             ? "Une IA aide à analyser cette candidature."
             : "Votre candidature est examinée par notre équipe."}
         </p>
-        {!compact && (
-          <p className="mt-1">
-            {aiEnabled
-              ? "Le CV est comparé aux critères de l’offre. Les informations d’identité sont retirées avant l’analyse. Une personne prend la décision."
-              : "Vos réponses aux questions nous aident à orienter votre dossier vers la bonne personne. Votre CV n’est pas analysé par une IA."}
-          </p>
+        {/* The recruitment steps next to the form already explain the criteria check;
+            only the AI involvement needs its own notice. */}
+        {!compact && aiEnabled && (
+          <p className="mt-1">Le CV est comparé aux critères de l’offre, après retrait des informations d’identité. Une personne prend la décision finale.</p>
         )}
         <p className="mt-1">
           Une question sur le traitement de votre candidature ? Consultez notre{" "}

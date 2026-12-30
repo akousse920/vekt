@@ -30,7 +30,7 @@ ${extra}    <div style="text-align:center;margin:0 0 32px;">
 </body></html>`;
 }
 
-const FOOTER = "{{companyName}} · Propulsé par Vekt";
+const FOOTER = "{{companyName}}";
 const STATUS_BUTTON = "Suivre ma candidature";
 
 export const DEFAULT_EMAIL_TEMPLATES: { type: EmailType; subject: string; body: string }[] = [
