@@ -1,14 +1,32 @@
+import { RECRUITMENT_STEPS } from "@/components/recruitment-steps";
 import { getCompanyName } from "@/lib/brand";
+import { formatBeninDate } from "@/lib/candidate-dossier";
+import { jobExcerpt } from "@/lib/job-excerpt";
 import { prisma } from "@/lib/prisma";
-import { sanitizeRichText } from "@/lib/sanitize-html";
-import { ArrowRightIcon, BriefcaseIcon, MapPinIcon } from "@phosphor-icons/react/dist/ssr";
+import {
+  ArrowRightIcon,
+  BriefcaseIcon,
+  CalendarBlankIcon,
+  EnvelopeSimpleIcon,
+  HandshakeIcon,
+  MapPinIcon,
+  SealCheckIcon,
+  UsersThreeIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import JobSearchInput from "./JobSearchInput";
 
 export const dynamic = "force-dynamic";
 
+const REASONS = [
+  { icon: HandshakeIcon, title: "Le client au cœur du métier", text: "Accueil, courtoisie et écoute : chaque membre de l’équipe est le visage de l’entreprise." },
+  { icon: UsersThreeIcon, title: "Une équipe soudée", text: "Esprit d’équipe, rigueur et respect de chacun guident le travail au quotidien." },
+  { icon: SealCheckIcon, title: "Un recrutement transparent", text: "Les critères sont annoncés sur chaque offre, vous suivez votre dossier en ligne et chaque refus est motivé." },
+];
+
 export default async function Home({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const companyName = await getCompanyName();
+  const contactEmail = process.env.SUPPORT_EMAIL || process.env.PRIVACY_CONTACT_EMAIL || "";
   const search = ((await searchParams).q ?? "").trim();
   const listings = await prisma.job.findMany({
     where: {
@@ -17,65 +35,114 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
       ...(search ? { OR: [{ title: { contains: search, mode: "insensitive" as const } }, { location: { contains: search, mode: "insensitive" as const } }] } : {}),
     },
     orderBy: { createdAt: "desc" },
-    select: { id: true, slug: true, title: true, description: true, location: true },
+    select: { id: true, slug: true, title: true, description: true, location: true, applicationDeadline: true },
   });
+  // The location is often filled with the company name, which says nothing to a candidate.
+  const place = (location: string | null) =>
+    location && location.trim().toLowerCase() !== companyName.trim().toLowerCase() ? location : null;
 
   return (
-    <main className="min-h-[80vh]">
-      <section className="brand-hero relative overflow-hidden text-white">
-        <div className="pointer-events-none absolute -right-32 -top-36 size-96 rounded-full border border-white/15 bg-white/5" />
-        <div className="pointer-events-none absolute -bottom-44 left-1/3 size-96 rounded-full bg-white/5" />
-        <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-22">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-medium">
-            <BriefcaseIcon className="size-4" /> Recrutement ouvert
-          </p>
-          <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
-            Trouvez votre prochaine <span className="text-[#ffc276]">opportunité</span>.
+    <main className="min-h-[80vh] bg-[#f7f8fa]">
+      <section className="border-b border-[#d8e0e8] bg-white">
+        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Recrutement</p>
+          <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
+            Rejoignez le {companyName}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-            Découvrez les postes proposés par {companyName}. Choisissez une offre, répondez à ses questions et déposez votre CV en quelques étapes.
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Consultez nos postes ouverts et postulez en ligne en quelques minutes. Vous suivez votre candidature grâce à un lien privé et recevez nos réponses par e-mail.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link href="#offres" className="brand-cta inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white">
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <Link href="#offres" className="brand-cta inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8922c]">
               Voir les offres <ArrowRightIcon className="size-4" />
             </Link>
-            <span className="text-sm text-white/85">{listings.length} {listings.length === 1 ? "offre disponible" : "offres disponibles"}</span>
+            <span className="text-sm text-muted-foreground">
+              {listings.length === 0 ? "Aucune offre ouverte pour le moment" : `${listings.length} ${listings.length === 1 ? "offre ouverte" : "offres ouvertes"}`}
+            </span>
           </div>
         </div>
       </section>
 
-      <section id="offres" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-12 sm:px-8 sm:py-16">
-        <div className="mb-7 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary">Carrières</p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Les postes à pourvoir</h2>
-            <p className="mt-2 text-sm text-muted-foreground">Ouvrez une offre pour connaître le poste et envoyer votre candidature.</p>
-          </div>
+      <section id="offres" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-12 sm:px-8 sm:py-14">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="text-2xl font-bold tracking-tight">Nos offres d’emploi</h2>
           <div className="w-full sm:w-80"><JobSearchInput defaultValue={search} /></div>
         </div>
 
         {listings.length === 0 ? (
-          <div className="rounded-2xl border border-dashed bg-white px-6 py-14 text-center">
+          <div className="rounded-2xl border border-dashed border-[#d8e0e8] bg-white px-6 py-14 text-center">
             <BriefcaseIcon className="mx-auto size-10 text-primary/50" />
             <p className="mt-3 font-semibold">{search ? "Aucune offre ne correspond à votre recherche" : "Aucune offre ouverte pour le moment"}</p>
             <p className="mt-1 text-sm text-muted-foreground">{search ? "Essayez un autre mot-clé." : "Revenez bientôt pour découvrir les nouveaux postes."}</p>
           </div>
         ) : (
-          <div className="grid gap-5 md:grid-cols-2">
-            {listings.map((listing) => (
-              <article key={listing.id} className="flex flex-col rounded-2xl border border-[#d8e0e8] bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
-                <div className="mb-5 flex size-11 items-center justify-center rounded-xl bg-secondary text-primary"><BriefcaseIcon className="size-6" weight="duotone" /></div>
-                <h3 className="text-xl font-bold">{listing.title}</h3>
-                <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground"><MapPinIcon className="size-4" />{listing.location || "Lieu à préciser"}</p>
-                <div className="prose prose-sm mt-4 line-clamp-3 max-w-none text-muted-foreground **:text-muted-foreground" dangerouslySetInnerHTML={{ __html: sanitizeRichText(listing.description) }} />
-                <Link href={`/jobs/${listing.slug}`} className="brand-cta mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8922c]">
-                  Voir le poste et postuler <ArrowRightIcon className="size-4" />
-                </Link>
-              </article>
-            ))}
-          </div>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {listings.map((listing) => {
+              const location = place(listing.location);
+              return (
+                <li key={listing.id} className="flex flex-col rounded-2xl border border-[#d8e0e8] bg-white p-6 transition-shadow hover:shadow-md">
+                  <h3 className="text-lg font-bold">
+                    <Link href={`/jobs/${listing.slug}`} className="hover:text-primary hover:underline">{listing.title}</Link>
+                  </h3>
+                  <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                    {location && <span className="flex items-center gap-1.5"><MapPinIcon className="size-4" />{location}</span>}
+                    <span className="flex items-center gap-1.5">
+                      <CalendarBlankIcon className="size-4" />
+                      {listing.applicationDeadline ? `Jusqu’au ${formatBeninDate(listing.applicationDeadline)}` : "Sans date limite"}
+                    </span>
+                  </p>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{jobExcerpt(listing.description, 180)}</p>
+                  <Link href={`/jobs/${listing.slug}`} className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-xl border border-primary px-5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    Voir l’offre et postuler <ArrowRightIcon className="size-4" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </section>
+
+      <section className="border-y border-[#d8e0e8] bg-white">
+        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-14">
+          <h2 className="text-2xl font-bold tracking-tight">Déroulement du recrutement</h2>
+          <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {RECRUITMENT_STEPS.map(([title, text], index) => (
+              <li key={title}>
+                <span className="flex size-8 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">{index + 1}</span>
+                <p className="mt-3 font-semibold">{title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-14">
+        <h2 className="text-2xl font-bold tracking-tight">Pourquoi nous rejoindre</h2>
+        <ul className="mt-8 grid gap-6 md:grid-cols-3">
+          {REASONS.map(({ icon: Icon, title, text }) => (
+            <li key={title} className="rounded-2xl border border-[#d8e0e8] bg-white p-6">
+              <Icon className="size-7 text-primary" weight="duotone" />
+              <p className="mt-4 font-semibold">{title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {contactEmail && (
+        <section className="border-t border-[#d8e0e8] bg-white">
+          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <div>
+              <h2 className="text-xl font-bold tracking-tight">Une question sur un poste ?</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Pour suivre une candidature déjà envoyée, utilisez le lien privé reçu par e-mail.</p>
+            </div>
+            <a href={`mailto:${contactEmail}`} className="inline-flex min-h-11 items-center gap-2 self-start rounded-xl border border-[#d8e0e8] px-5 text-sm font-semibold hover:border-primary hover:text-primary sm:self-auto">
+              <EnvelopeSimpleIcon className="size-4" /> {contactEmail}
+            </a>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

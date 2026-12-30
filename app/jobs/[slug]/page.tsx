@@ -4,19 +4,11 @@ import { prisma } from "@/lib/prisma";
 import { sanitizeRichText } from "@/lib/sanitize-html";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import sanitizeHtml from "sanitize-html";
 import ApplyForm from "./ApplyForm";
 
-export const dynamic = "force-dynamic";
+import { jobExcerpt } from "@/lib/job-excerpt";
 
-/** Plain-text excerpt of the (HTML) job description for link previews: its first paragraph. */
-function excerpt(html: string, max = 160): string {
-  const firstParagraph = html.match(/<p[^>]*>([\s\S]*?)<\/p>/i)?.[1] ?? html;
-  const text = sanitizeHtml(firstParagraph.replace(/<\/(p|li|h[1-6])>/gi, " "), { allowedTags: [], allowedAttributes: {} })
-    .replace(/\s+/g, " ")
-    .trim();
-  return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -33,7 +25,7 @@ export async function generateMetadata({
   const companyName = await getCompanyName();
   const title = `${job.title} - ${companyName}`;
   const location = job.location ? `${job.location} · ` : "";
-  const description = `${location}${excerpt(job.description)}`;
+  const description = `${location}${jobExcerpt(job.description)}`;
   return {
     title,
     description,

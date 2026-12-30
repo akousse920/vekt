@@ -35,7 +35,7 @@ export default async function SiteHeader({ companyName, backHref, backLabel }: P
             <div aria-hidden="true" className="flex size-9 items-center justify-center rounded-xl bg-primary text-xs font-bold tracking-wide text-white">
               {getCompanyInitials(companyName)}
             </div>
-            <span className="max-w-36 truncate tracking-tight sm:max-w-56">{companyName}</span>
+            <span className="max-w-36 truncate tracking-tight sm:max-w-72 lg:max-w-none">{companyName}</span>
           </Link>
 
           {email && (
