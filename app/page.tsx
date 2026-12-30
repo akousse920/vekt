@@ -62,7 +62,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
       {/* Full-width banner: photo darkened on the left, text in white. */}
       <section className="relative isolate overflow-hidden bg-[#0b2d5c] text-white">
         {hasPhoto ? (
-          <Image src={HERO_PHOTO} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
+          <Image src={HERO_PHOTO} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[center_22%]" />
         ) : (
           <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_80%_20%,#2f74c9_0%,transparent_45%),radial-gradient(circle_at_70%_90%,#1d5aa8_0%,transparent_40%)]" />
         )}
