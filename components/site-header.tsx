@@ -41,9 +41,9 @@ export default async function SiteHeader({ companyName, backHref, backLabel }: P
 
           {email && (
             <>
-              <span className="mx-1 hidden sm:block text-border select-none">|</span>
+              <span className="mx-1.5 hidden sm:block" />
               <Link href="/recruiter">
-                <Button size="sm" variant="ghost" className="hidden sm:flex text-muted-foreground hover:text-foreground group-data-[overlay=true]:text-white/80 group-data-[overlay=true]:hover:bg-white/10 group-data-[overlay=true]:hover:text-white h-8 px-3 text-xs font-medium">
+                <Button size="sm" variant="outline" className="hidden sm:flex h-8 rounded-full border-[#cfdcec] bg-white px-3.5 text-xs font-semibold text-[#205398] shadow-none hover:bg-[#eef4fc] hover:text-[#205398] group-data-[overlay=true]:border-white/35 group-data-[overlay=true]:bg-white/10 group-data-[overlay=true]:text-white group-data-[overlay=true]:hover:bg-white/20">
                   Offres et candidatures
                 </Button>
               </Link>
@@ -51,7 +51,7 @@ export default async function SiteHeader({ companyName, backHref, backLabel }: P
           )}
           {role === "ADMIN" && (
             <Link href="/admin">
-              <Button size="sm" variant="ghost" className="hidden sm:flex text-muted-foreground hover:text-foreground group-data-[overlay=true]:text-white/80 group-data-[overlay=true]:hover:bg-white/10 group-data-[overlay=true]:hover:text-white h-8 px-3 text-xs font-medium">
+              <Button size="sm" variant="outline" className="hidden sm:flex h-8 rounded-full border-[#cfdcec] bg-white px-3.5 text-xs font-semibold text-[#205398] shadow-none hover:bg-[#eef4fc] hover:text-[#205398] group-data-[overlay=true]:border-white/35 group-data-[overlay=true]:bg-white/10 group-data-[overlay=true]:text-white group-data-[overlay=true]:hover:bg-white/20">
                 Administration
               </Button>
             </Link>
@@ -65,7 +65,7 @@ export default async function SiteHeader({ companyName, backHref, backLabel }: P
               {email}
             </span>
             <span className="hidden sm:inline-flex">
-              <SignOutButton />
+              <SignOutButton className="text-muted-foreground hover:text-foreground group-data-[overlay=true]:text-white group-data-[overlay=true]:hover:bg-white/10 group-data-[overlay=true]:hover:text-white" />
             </span>
             <MobileMenu email={email} role={role} />
           </div>

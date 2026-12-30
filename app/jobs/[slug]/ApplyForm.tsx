@@ -259,7 +259,7 @@ export default function ApplyForm({ job, supportEmail, aiEnabled, closed = false
   }
 
   return (
-    <div className="flex min-h-[82vh] flex-col bg-background">
+    <div className="flex min-h-[82vh] flex-col bg-white">
       <main className="flex-1">
         {job && (
           <div className="brand-hero relative isolate -mt-16 overflow-hidden pt-16 text-white">
@@ -277,29 +277,30 @@ export default function ApplyForm({ job, supportEmail, aiEnabled, closed = false
         <div
           className={
             job
-              ? "mx-auto grid max-w-6xl grid-cols-1 items-start gap-5 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-8"
+              ? "mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-14"
               : "mx-auto flex max-w-2xl flex-col px-5 py-10"
           }
         >
           {job && (
             <>
-              <details className="group rounded-2xl border border-[#d8e0e8] bg-white p-5 shadow-sm sm:p-6 lg:hidden">
+              <details className="group border-b border-[#e3eaf3] pb-5 lg:hidden">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-primary">
                   <span className="flex items-center gap-2"><BriefcaseIcon className="size-5" /> Voir la description du poste</span>
                   <span className="text-sm group-open:rotate-180">⌄</span>
                 </summary>
                 <div className="prose prose-sm mt-5 max-w-none border-t pt-5 text-foreground" dangerouslySetInnerHTML={{ __html: job.description }} />
               </details>
-              <RecruitmentSteps duplicatePolicy={job.duplicatePolicy} className="lg:hidden" />
-              <aside aria-label="Description du poste" className="sticky top-22 hidden min-w-0 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-[#d8e0e8] bg-white p-6 shadow-sm lg:block">
-                <h2 className="flex items-center gap-2 text-xl font-bold"><BriefcaseIcon className="size-5 text-primary" /> Le poste</h2>
-                <div className="prose prose-sm mt-5 max-w-none border-t pt-5 text-foreground" dangerouslySetInnerHTML={{ __html: job.description }} />
-                <RecruitmentSteps duplicatePolicy={job.duplicatePolicy} className="mt-6 border-0 p-0 shadow-none sm:p-0" />
-              </aside>
+              <RecruitmentSteps duplicatePolicy={job.duplicatePolicy} className="order-last border-0 bg-[#f5f8fc] shadow-none lg:hidden" />
+              <article aria-label="Description du poste" className="hidden min-w-0 lg:block">
+                <p className="flex items-center gap-2 text-sm font-semibold text-primary"><BriefcaseIcon className="size-4" /> Le poste</p>
+                <div className="prose mt-4 max-w-none text-foreground prose-headings:text-[#0b2d5c] prose-strong:text-[#0b2d5c] prose-li:my-1 [&_li>p]:my-0" dangerouslySetInnerHTML={{ __html: job.description }} />
+                <RecruitmentSteps duplicatePolicy={job.duplicatePolicy} className="mt-12 rounded-none border-0 border-t border-[#e3eaf3] bg-transparent p-0 pt-10 shadow-none sm:p-0 sm:pt-10" />
+              </article>
             </>
           )}
 
-          <div className="min-w-0">
+          {/* The short first step (and the result) stays in view while the description is read. */}
+          <div className={cn("min-w-0", (step === "details" || !hasQuestions || state.status === "success") && "lg:sticky lg:top-24")}>
             {state.status === "success" ? (
               /* ── Success state ── */
               <Card className="border-[#d8e0e8] bg-white shadow-lg shadow-slate-900/5">
