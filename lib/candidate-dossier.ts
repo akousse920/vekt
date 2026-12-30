@@ -5,6 +5,7 @@ import { describeRule } from "@/lib/rule-description";
 import { applicationRuleConditionSchema } from "@/lib/application-fields";
 
 export const DUPLICATE_STAGE = "DUPLICATE";
+export const CANDIDATE_UPDATE_STAGE = "CANDIDATE_UPDATE";
 const BENIN = "Africa/Porto-Novo";
 
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
@@ -45,13 +46,53 @@ export async function candidateRejectionReasons(candidateId: string): Promise<st
   return reasons.map(capitalize);
 }
 
-type DossierState = { status: CandidateStatus; job: { isActive: boolean; applicationDeadline: Date | null } | null; rejectedAsDuplicate?: boolean };
+type DocumentField = { id: string; key: string; label: string; type: string; maxFiles: number | null };
+type CompletionInput = {
+  status: CandidateStatus;
+  job: { isActive: boolean; applicationDeadline: Date | null } | null;
+  /** Stored conditions of the criteria that refused the application. */
+  failedRules: { conditions: string }[];
+  fields: DocumentField[];
+  alreadyCompleted: boolean;
+};
 
-/** A candidate may replace their documents until the job closes, except once accepted or rejected as a duplicate. */
-export function canCompleteDossier({ status, job, rejectedAsDuplicate }: DossierState, now = new Date()): boolean {
-  if (!job || !job.isActive || isApplicationClosed(job.applicationDeadline, now)) return false;
-  if (rejectedAsDuplicate) return false;
-  return status === CandidateStatus.NEEDS_REVIEW || status === CandidateStatus.SHORTLISTED || status === CandidateStatus.REJECTED;
+/**
+ * Documents a refused candidate may still provide: only those named by a
+ * document criterion that refused the application, once, while the job is open.
+ * Answers cannot change, so a refusal on an answer cannot be fixed this way.
+ */
+export function completableDocuments({ status, job, failedRules, fields, alreadyCompleted }: CompletionInput, now = new Date()): DocumentField[] {
+  if (status !== CandidateStatus.REJECTED || alreadyCompleted) return [];
+  if (!job || !job.isActive || isApplicationClosed(job.applicationDeadline, now)) return [];
+  const keys = new Set<string>();
+  for (const rule of failedRules) {
+    try {
+      const parsed = applicationRuleConditionSchema.array().safeParse(JSON.parse(rule.conditions));
+      if (parsed.success) for (const condition of parsed.data) keys.add(condition.fieldKey);
+    } catch { /* unreadable rule: nothing to complete */ }
+  }
+  return fields.filter((field) => keys.has(field.key) && (field.type === "FILE" || field.type === "FILES"));
+}
+
+export async function documentsToComplete(candidateId: string, now = new Date()): Promise<DocumentField[]> {
+  const candidate = await prisma.candidate.findUnique({
+    where: { id: candidateId },
+    select: {
+      status: true,
+      job: { select: { isActive: true, applicationDeadline: true, applicationFields: { orderBy: { order: "asc" }, select: { id: true, key: true, label: true, type: true, maxFiles: true } } } },
+      decisionReasons: { select: { stage: true, ruleId: true } },
+    },
+  });
+  if (!candidate || candidate.status !== CandidateStatus.REJECTED) return [];
+  const ruleIds = candidate.decisionReasons.flatMap((reason) => reason.stage === "APPLICATION_FORM" && reason.ruleId ? [reason.ruleId] : []);
+  const failedRules = ruleIds.length ? await prisma.applicationRule.findMany({ where: { id: { in: ruleIds } }, select: { conditions: true } }) : [];
+  return completableDocuments({
+    status: candidate.status,
+    job: candidate.job,
+    failedRules,
+    fields: candidate.job?.applicationFields ?? [],
+    alreadyCompleted: candidate.decisionReasons.some((reason) => reason.stage === CANDIDATE_UPDATE_STAGE),
+  }, now);
 }
 
 export function formatBeninDateTime(date: Date): string {

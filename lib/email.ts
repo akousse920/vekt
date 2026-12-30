@@ -4,19 +4,19 @@ import logger from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
 import { createStatusToken, createUnsubscribeToken } from "@/lib/public-tokens";
 import { getMailer } from "@/lib/mailer";
-import { candidateRejectionReasons, formatBeninDateTime } from "@/lib/candidate-dossier";
+import { candidateRejectionReasons, documentsToComplete, formatBeninDateTime } from "@/lib/candidate-dossier";
 import { DEFAULT_EMAIL_TEMPLATES } from "@/scripts/email-templates";
 
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]!);
 
-function reasonsBlock(reasons: string[], statusPageUrl: string): string {
+function reasonsBlock(reasons: string[], statusPageUrl: string, documents: string[]): string {
   if (!reasons.length) return "";
   const items = reasons.map((reason) => `<li style="margin:0 0 6px;">${escapeHtml(reason)}</li>`).join("");
   return `    <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:16px 20px;margin:0 0 24px;">
       <p style="font-size:14px;font-weight:600;color:#111827;margin:0 0 8px;">Motif${reasons.length > 1 ? "s" : ""} du refus</p>
       <ul style="font-size:14px;color:#374151;line-height:1.5;margin:0;padding-left:20px;">${items}</ul>
-      <p style="font-size:13px;color:#6b7280;line-height:1.5;margin:12px 0 0;">Si une pièce manquait ou était erronée, vous pouvez la remplacer depuis <a href="${statusPageUrl}" style="color:#0f172a;">votre page de suivi</a> tant que l’offre est ouverte. Votre dossier sera alors réexaminé.</p>
-    </div>
+${documents.length ? `      <p style="font-size:13px;color:#6b7280;line-height:1.5;margin:12px 0 0;">Vous pouvez nous envoyer ${documents.length > 1 ? "les documents" : "le document"} « ${documents.map(escapeHtml).join(" », « ")} » depuis <a href="${statusPageUrl}" style="color:#0f172a;">votre page de suivi</a> tant que l’offre est ouverte. Votre dossier sera alors réexaminé.</p>
+` : ""}    </div>
 `;
 }
 
@@ -86,7 +86,9 @@ export async function sendCandidateEmail({ candidateId, type }: SendEmailOptions
   retentionDate.setDate(retentionDate.getDate() + retentionDays);
 
   const statusPageUrl = getStatusPageUrl(candidateId);
-  const rejectionReasons = type === EmailType.REJECTED ? reasonsBlock(await candidateRejectionReasons(candidateId), statusPageUrl) : "";
+  const rejectionReasons = type === EmailType.REJECTED
+    ? reasonsBlock(await candidateRejectionReasons(candidateId), statusPageUrl, (await documentsToComplete(candidateId)).map((field) => field.label))
+    : "";
   const interview = candidate.interview;
   const vars: Record<string, string> = {
     candidateName: candidate.name,

@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
         const previous = await findPreviousApplications(job.id, validation.data.email);
         if (previous.length && job.duplicatePolicy === "BLOCK") {
           return NextResponse.json(
-            { error: "Vous avez déjà postulé à cette offre avec cette adresse e-mail. Les candidatures multiples ne sont pas acceptées : pour ajouter ou remplacer un document, utilisez le lien de suivi reçu par e-mail." },
+            { error: "Vous avez déjà postulé à cette offre avec cette adresse e-mail. Les candidatures multiples ne sont pas acceptées. Vous pouvez suivre votre candidature avec le lien reçu par e-mail." },
             { status: 409 },
           );
         }

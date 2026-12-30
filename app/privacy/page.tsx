@@ -89,14 +89,14 @@ export default async function PrivacyPolicyPage() {
               <h2 className="text-base font-semibold mb-2">4. Examen des candidatures</h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Certaines offres comportent des questions (disponibilités, date de démarrage…). Vos
-                réponses sont comparées aux critères de l’offre pour orienter votre dossier : lorsqu’elles
-                y correspondent, votre candidature est transmise directement au recruteur ; sinon, un
-                membre de l’équipe l’examine.{" "}
+                réponses sont comparées aux critères de l’offre : si l’une d’elles n’y correspond pas, la
+                candidature est refusée et le motif vous est indiqué par e-mail et sur votre page de suivi ;
+                sinon, votre dossier est étudié par notre équipe.{" "}
                 {aiEnabled
                   ? "Un outil d’intelligence artificielle aide également à comparer votre CV aux critères de l’offre, après retrait des informations permettant de vous identifier."
                   : "Votre CV n’est pas analysé par une intelligence artificielle."}{" "}
-                Aucune candidature n’est écartée sans qu’une personne puisse la réexaminer, et vous
-                pouvez à tout moment demander comment la vôtre a été examinée.
+                Vous pouvez demander qu’une personne de notre équipe réexamine un refus, et demander à
+                tout moment comment votre candidature a été examinée.
               </p>
             </div>
 

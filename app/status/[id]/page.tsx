@@ -10,7 +10,7 @@ import {
     SparkleIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { notFound } from "next/navigation";
-import { canCompleteDossier, candidateRejectionReasons, DUPLICATE_STAGE, formatBeninDate, formatBeninDateTime, isPast } from "@/lib/candidate-dossier";
+import { candidateRejectionReasons, documentsToComplete, formatBeninDate, formatBeninDateTime, isPast } from "@/lib/candidate-dossier";
 import DossierUpdateForm from "./DossierUpdateForm";
 
 export default async function StatusPage({
@@ -30,15 +30,14 @@ export default async function StatusPage({
       name: true,
       status: true,
       appliedAt: true,
-      job: { select: { title: true, isActive: true, applicationDeadline: true, applicationFields: { where: { type: { in: ["FILE", "FILES"] } }, orderBy: { order: "asc" }, select: { id: true, label: true, type: true, maxFiles: true } } } },
+      job: { select: { title: true, applicationDeadline: true } },
       interview: { select: { scheduledAt: true, location: true, details: true } },
-      decisionReasons: { where: { stage: DUPLICATE_STAGE }, select: { id: true } },
     },
   });
 
   if (!candidate) return notFound();
   const reasons = await candidateRejectionReasons(candidate.id);
-  const canComplete = canCompleteDossier({ status: candidate.status, job: candidate.job, rejectedAsDuplicate: candidate.decisionReasons.length > 0 });
+  const documents = await documentsToComplete(candidate.id);
   const interview = candidate.interview && candidate.status === "SHORTLISTED" ? candidate.interview : null;
 
   const statusConfig = {
@@ -56,12 +55,12 @@ export default async function StatusPage({
     },
     SHORTLISTED: interview ? {
       label: "Convoqué(e) à un entretien",
-      description: "Le recruteur souhaite vous rencontrer. Retrouvez ci-dessous la date et le lieu de l’entretien.",
+      description: "Nous souhaitons vous rencontrer. Retrouvez ci-dessous la date et le lieu de l’entretien.",
       icon: <SparkleIcon className="size-8 text-primary" weight="fill" />,
       variant: "default" as const,
     } : {
-      label: "Transmise au recruteur",
-      description: "Votre dossier a été transmis au recruteur pour examen. Aucune décision finale n’a encore été prise.",
+      label: "Dossier en cours d’étude",
+      description: "Votre dossier remplit les critères de l’offre et il est en cours d’étude. Aucune décision finale n’a encore été prise.",
       icon: <SparkleIcon className="size-8 text-primary" weight="fill" />,
       variant: "default" as const,
     },
@@ -148,11 +147,11 @@ export default async function StatusPage({
               </div>
             )}
 
-            {canComplete && (
+            {documents.length > 0 && (
               <DossierUpdateForm
                 token={token}
                 deadline={candidate.job?.applicationDeadline ? formatBeninDate(candidate.job.applicationDeadline) : null}
-                fields={(candidate.job?.applicationFields ?? []).map((field) => ({ id: field.id, label: field.label, multiple: field.type === "FILES", max: field.type === "FILES" ? field.maxFiles ?? 5 : 1 }))}
+                fields={documents.map((field) => ({ id: field.id, label: field.label, multiple: field.type === "FILES", max: field.type === "FILES" ? field.maxFiles ?? 5 : 1 }))}
               />
             )}
 

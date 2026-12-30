@@ -24,9 +24,7 @@ export default function DossierUpdateForm({ token, fields, deadline }: { token: 
         return;
       }
       formRef.current?.reset();
-      setMessage({ kind: "ok", text: result.reopened
-        ? "Documents enregistrés. Votre dossier va être réexaminé par le recruteur."
-        : "Documents enregistrés. Ils remplacent les précédents." });
+      setMessage({ kind: "ok", text: "Documents enregistrés. Votre dossier va être réexaminé." });
       router.refresh();
     } catch {
       setMessage({ kind: "err", text: "Connexion impossible. Réessayez." });
@@ -41,16 +39,13 @@ export default function DossierUpdateForm({ token, fields, deadline }: { token: 
       <div>
         <h2 className="font-semibold">Compléter mon dossier</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Remplacez un document manquant ou erroné (PDF, 5 Mo maximum). Vos réponses aux questions ne peuvent pas être modifiées.
-          {deadline && ` Possible jusqu’au ${deadline}.`}
+          Votre candidature a été refusée parce qu’un document demandé manquait ou ne convenait pas. Vous pouvez l’envoyer une seule fois (PDF, 5 Mo maximum)
+          {deadline ? `, jusqu’au ${deadline}` : ""}. Votre dossier sera alors réexaminé.
         </p>
       </div>
-      <label className="grid gap-1.5 text-sm font-medium">CV
-        <input type="file" name="resume" accept="application/pdf" className={input} />
-      </label>
       {fields.map((field) => (
         <label key={field.id} className="grid gap-1.5 text-sm font-medium">{field.label}{field.multiple && <span className="font-normal text-muted-foreground">{field.max} PDF maximum : les nouveaux remplacent tous les précédents.</span>}
-          <input type="file" name={`field:${field.id}`} accept="application/pdf" multiple={field.multiple} className={input} />
+          <input type="file" name={`field:${field.id}`} accept="application/pdf" multiple={field.multiple} required className={input} />
         </label>
       ))}
       {message && <p role={message.kind === "err" ? "alert" : "status"} className={message.kind === "err" ? "text-sm text-destructive" : "text-sm text-green-700"}>{message.text}</p>}

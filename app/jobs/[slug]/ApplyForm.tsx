@@ -72,7 +72,7 @@ function RecruitmentSteps({ duplicatePolicy, className }: { duplicatePolicy?: Jo
   const steps = [
     ["Dépôt de la candidature", "Vous recevez un e-mail de confirmation avec un lien privé pour suivre votre dossier."],
     ["Vérification des critères", "Vos réponses sont comparées aux critères de l’offre. Si l’une ne correspond pas, la candidature est refusée et le motif vous est indiqué."],
-    ["Étude du dossier", "Le recruteur examine les candidatures qui remplissent les critères."],
+    ["Étude du dossier", "Nous étudions les candidatures qui remplissent les critères."],
     ["Entretien", "Les candidats présélectionnés sont convoqués par e-mail, avec la date et le lieu de l’entretien."],
     ["Réponse finale", "La décision vous est communiquée par e-mail."],
   ];
@@ -92,7 +92,7 @@ function RecruitmentSteps({ duplicatePolicy, className }: { duplicatePolicy?: Jo
           <strong>Une seule candidature par personne et par offre.</strong>{" "}
           {duplicatePolicy === "REJECT_ALL"
             ? "Toute candidature multiple est éliminatoire : toutes les candidatures de la personne sont alors refusées."
-            : "Une deuxième candidature avec la même adresse e-mail est refusée. Pour remplacer un document, utilisez votre lien de suivi."}
+            : "Une deuxième candidature avec la même adresse e-mail est refusée."}
         </p>
       )}
     </section>
@@ -337,7 +337,7 @@ export default function ApplyForm({ job, supportEmail, aiEnabled, closed = false
                   <CardDescription>
                     {aiEnabled
                       ? "Votre candidature sera examinée avec une assistance IA, puis par une personne."
-                      : "Vous allez recevoir un e-mail de confirmation. Vos réponses sont d’abord comparées aux critères de l’offre : si l’une ne correspond pas, la candidature est refusée et le motif vous est indiqué. Sinon, le recruteur étudie votre dossier et convoque les candidats présélectionnés à un entretien."}
+                      : "Vous allez recevoir un e-mail de confirmation. Vos réponses sont d’abord comparées aux critères de l’offre : si l’une ne correspond pas, la candidature est refusée et le motif vous est indiqué. Sinon, nous étudions votre dossier et convoquons les candidats présélectionnés à un entretien."}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-3">

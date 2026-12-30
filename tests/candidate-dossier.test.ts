@@ -60,15 +60,23 @@ test("criteria are described in plain French for candidates", () => {
   assert.equal(describeRule({ mode: "ALL", conditions: [{ fieldKey: "diplome", operator: "PRESENT" }] }, fields), "le document « Diplôme » est fourni");
 });
 
-test("a candidate may replace documents only while the job is open", async () => {
-  const { canCompleteDossier } = await dossier();
-  const open = { isActive: true, applicationDeadline: new Date("2027-02-01T00:00:00Z") };
+test("only documents named by a failed document criterion can be sent, once, while the job is open", async () => {
+  const { completableDocuments } = await dossier();
+  const job = { isActive: true, applicationDeadline: new Date("2027-02-01T00:00:00Z") };
   const now = new Date("2027-01-15T00:00:00Z");
-  assert.equal(canCompleteDossier({ status: "REJECTED", job: open }, now), true);
-  assert.equal(canCompleteDossier({ status: "NEEDS_REVIEW", job: open }, now), true);
-  assert.equal(canCompleteDossier({ status: "ACCEPTED", job: open }, now), false);
-  assert.equal(canCompleteDossier({ status: "ANALYZING", job: open }, now), false);
-  assert.equal(canCompleteDossier({ status: "REJECTED", job: open, rejectedAsDuplicate: true }, now), false);
-  assert.equal(canCompleteDossier({ status: "REJECTED", job: { ...open, isActive: false } }, now), false);
-  assert.equal(canCompleteDossier({ status: "REJECTED", job: open }, new Date("2027-03-01T00:00:00Z")), false);
+  const fields = [
+    { id: "f1", key: "diplome", label: "Copie du diplôme", type: "FILE", maxFiles: null },
+    { id: "f2", key: "experience", label: "Années d’expérience", type: "NUMBER", maxFiles: null },
+    { id: "f3", key: "attestations", label: "Attestations", type: "FILES", maxFiles: 3 },
+  ];
+  const documentRule = { conditions: JSON.stringify([{ fieldKey: "diplome", operator: "PRESENT" }]) };
+  const answerRule = { conditions: JSON.stringify([{ fieldKey: "experience", operator: "GTE", value: 2 }]) };
+  const base = { status: "REJECTED" as const, job, fields, alreadyCompleted: false };
+  assert.deepEqual(completableDocuments({ ...base, failedRules: [documentRule] }, now).map((f) => f.id), ["f1"]);
+  // A refusal on an answer cannot be fixed by sending documents.
+  assert.deepEqual(completableDocuments({ ...base, failedRules: [answerRule] }, now), []);
+  assert.deepEqual(completableDocuments({ ...base, failedRules: [documentRule], alreadyCompleted: true }, now), []);
+  assert.deepEqual(completableDocuments({ ...base, status: "NEEDS_REVIEW", failedRules: [documentRule] }, now), []);
+  assert.deepEqual(completableDocuments({ ...base, failedRules: [documentRule], job: { ...job, isActive: false } }, now), []);
+  assert.deepEqual(completableDocuments({ ...base, failedRules: [documentRule] }, new Date("2027-03-01T00:00:00Z")), []);
 });
