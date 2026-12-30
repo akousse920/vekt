@@ -43,20 +43,20 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
 
   return (
     <main className="min-h-[80vh] bg-[#f7f8fa]">
-      <section className="border-b border-[#d8e0e8] bg-white">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Recrutement</p>
+      <section className="brand-hero text-white">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+          <p className="text-sm font-semibold uppercase tracking-wider text-[#ffd196]">Recrutement</p>
           <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
             Rejoignez le {companyName}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
             Consultez nos postes ouverts et postulez en ligne en quelques minutes. Vous suivez votre candidature grâce à un lien privé et recevez nos réponses par e-mail.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Link href="#offres" className="brand-cta inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8922c]">
+            <Link href="#offres" className="brand-cta inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               Voir les offres <ArrowRightIcon className="size-4" />
             </Link>
-            <span className="text-sm text-muted-foreground">
+            <span className="text-sm text-white/85">
               {listings.length === 0 ? "Aucune offre ouverte pour le moment" : `${listings.length} ${listings.length === 1 ? "offre ouverte" : "offres ouvertes"}`}
             </span>
           </div>
@@ -80,7 +80,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
             {listings.map((listing) => {
               const location = place(listing.location);
               return (
-                <li key={listing.id} className="flex flex-col rounded-2xl border border-[#d8e0e8] bg-white p-6 transition-shadow hover:shadow-md">
+                <li key={listing.id} className="flex flex-col rounded-2xl border border-[#d8e0e8] border-t-4 border-t-primary bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
                   <h3 className="text-lg font-bold">
                     <Link href={`/jobs/${listing.slug}`} className="hover:text-primary hover:underline">{listing.title}</Link>
                   </h3>
@@ -92,7 +92,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
                     </span>
                   </p>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{jobExcerpt(listing.description, 180)}</p>
-                  <Link href={`/jobs/${listing.slug}`} className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-xl border border-primary px-5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <Link href={`/jobs/${listing.slug}`} className="brand-cta mt-5 inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-xl px-5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8922c]">
                     Voir l’offre et postuler <ArrowRightIcon className="size-4" />
                   </Link>
                 </li>
@@ -102,15 +102,15 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
         )}
       </section>
 
-      <section className="border-y border-[#d8e0e8] bg-white">
+      <section className="bg-[#e8f0fa]">
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-14">
-          <h2 className="text-2xl font-bold tracking-tight">Déroulement du recrutement</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-[#17375f]">Déroulement du recrutement</h2>
           <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {RECRUITMENT_STEPS.map(([title, text], index) => (
               <li key={title}>
-                <span className="flex size-8 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">{index + 1}</span>
-                <p className="mt-3 font-semibold">{title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                <span className="flex size-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{index + 1}</span>
+                <p className="mt-3 font-semibold text-[#17375f]">{title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-[#3d5a7f]">{text}</p>
               </li>
             ))}
           </ol>
@@ -121,8 +121,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
         <h2 className="text-2xl font-bold tracking-tight">Pourquoi nous rejoindre</h2>
         <ul className="mt-8 grid gap-6 md:grid-cols-3">
           {REASONS.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="rounded-2xl border border-[#d8e0e8] bg-white p-6">
-              <Icon className="size-7 text-primary" weight="duotone" />
+            <li key={title} className="rounded-2xl border border-[#d8e0e8] bg-white p-6 shadow-sm">
+              <span className="flex size-12 items-center justify-center rounded-xl bg-[#fff1df] text-[#d97a12]"><Icon className="size-6" weight="duotone" /></span>
               <p className="mt-4 font-semibold">{title}</p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
             </li>
@@ -131,13 +131,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
       </section>
 
       {contactEmail && (
-        <section className="border-t border-[#d8e0e8] bg-white">
+        <section className="bg-[#17375f] text-white">
           <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <div>
               <h2 className="text-xl font-bold tracking-tight">Une question sur un poste ?</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Pour suivre une candidature déjà envoyée, utilisez le lien privé reçu par e-mail.</p>
+              <p className="mt-1 text-sm text-white/75">Pour suivre une candidature déjà envoyée, utilisez le lien privé reçu par e-mail.</p>
             </div>
-            <a href={`mailto:${contactEmail}`} className="inline-flex min-h-11 items-center gap-2 self-start rounded-xl border border-[#d8e0e8] px-5 text-sm font-semibold hover:border-primary hover:text-primary sm:self-auto">
+            <a href={`mailto:${contactEmail}`} className="inline-flex min-h-11 items-center gap-2 self-start rounded-xl bg-white px-5 text-sm font-semibold text-[#17375f] hover:bg-[#ffd196] sm:self-auto">
               <EnvelopeSimpleIcon className="size-4" /> {contactEmail}
             </a>
           </div>
